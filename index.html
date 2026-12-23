@@ -1,844 +1,425 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rafy Md Mehrab Hasan — Software Developer &amp; IoT Engineering Student</title>
-<meta property="og:title" content="Rafy Md Mehrab Hasan — Software Developer &amp; IoT Engineering Student">
-<meta property="og:description" content="React, Node.js, PostgreSQL, mobile and IoT engineering projects. Explore selected work and technical evidence.">
-<meta property="og:type" content="website">
-<meta name="theme-color" content="#090c16">
-<meta name="description" content="Software developer and IoT engineering student in Finland. Full-stack, mobile, ESP32, MQTT and automated testing projects.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafy Md Mehrab Hasan — software & IoT developer</title>
+<meta name="description" content="IoT engineering student in Finland. Built Tuokaa, a food delivery platform for web, iOS and Android, plus ESP32, FreeRTOS and MQTT projects. Open to junior and trainee roles.">
+<meta property="og:title" content="Rafy Md Mehrab Hasan — software & IoT developer">
+<meta property="og:description" content="Web, mobile and embedded projects: Tuokaa, Savonia AI HealthBand and an ESP32 FreeRTOS game.">
+<meta property="og:image" content="assets/tuokaa-home.webp">
+<meta name="theme-color" content="#1c2130">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#090c16;
-    --bg-2:#0c1120;
-    --surface:#10162a;
-    --surface-2:#141c37;
-    --line:rgba(255,255,255,.08);
-    --line-strong:rgba(255,255,255,.14);
-    --text:#eef1f8;
-    --muted:#8b93ac;
-    --muted-2:#5c6584;
-    --amber:#f5a623;
-    --amber-dim:#a9761f;
-    --cyan:#34d6c4;
-    --route-w: 2px;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto;}
-    *{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important;}
-  }
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:'Inter',sans-serif;
-    line-height:1.6;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{ background:var(--amber); color:#0a0c14; }
-  a{color:inherit; text-decoration:none;}
-  .mono{font-family:'JetBrains Mono',monospace; letter-spacing:.02em;}
-  .display{font-family:'Space Grotesk',sans-serif;}
-  img{max-width:100%; display:block;}
+:root{
+  --bg:#1c2130;        /* slate, the room */
+  --panel:#232a3b;     /* raised surfaces */
+  --line:#3a4359;      /* hairlines */
+  --paper:#ece6d6;     /* main text */
+  --muted:#9ea6ba;     /* secondary text */
+  --amber:#ffb43f;     /* phosphor: the one accent */
+  --signal:#7fd8be;    /* only for live / passed states */
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --wrap:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--paper);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:2px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:12px;background:var(--amber);color:#1c2130;padding:6px 10px;z-index:9}
 
-  /* background layers */
-  #bgcanvas{
-    position:fixed; inset:0; z-index:0; pointer-events:none;
-  }
-  .grain{
-    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:.035;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  .glow-field{
-    position:fixed; inset:0; z-index:0; pointer-events:none;
-    background:
-      radial-gradient(600px 400px at 12% 8%, rgba(245,166,35,.10), transparent 60%),
-      radial-gradient(700px 500px at 88% 18%, rgba(52,214,196,.08), transparent 60%),
-      radial-gradient(900px 700px at 50% 100%, rgba(52,214,196,.05), transparent 60%);
-  }
+/* top bar */
+.bar{position:sticky;top:0;z-index:5;background:rgba(28,33,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.prompt{font:500 15px var(--mono);text-decoration:none}
+.prompt b{color:var(--amber);font-weight:500}
+.bar nav{display:flex;gap:22px;font:400 14px var(--mono)}
+.bar nav a{text-decoration:none;color:var(--muted)}
+.bar nav a:hover{color:var(--paper)}
+@media (max-width:640px){.bar nav a:not(.keep){display:none}}
 
-  /* layout shell */
-  .shell{ position:relative; z-index:2; max-width:1180px; margin:0 auto; padding:0 32px; }
-  @media (max-width:720px){ .shell{ padding:0 20px; } }
+/* hero */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.term{background:#141824;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.term-top{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);font:400 12px var(--mono);color:var(--muted)}
+.dots{display:flex;gap:6px;margin-right:8px}.dots i{width:10px;height:10px;border-radius:50%;background:#3a4359;display:block}
+.term-body{padding:18px 18px 8px;font:400 14.5px/1.65 var(--mono);height:390px;overflow-y:auto;color:var(--paper)}
+@media (max-width:640px){.term-body{font-size:13px;height:340px}}
+.term-body .p{color:var(--amber)}
+.term-body .dim{color:var(--muted)}
+.term-body .ok{color:var(--signal)}
+.term-body a{color:var(--amber)}
+.line{white-space:pre-wrap;word-break:break-word;margin:0}
+.input-row{display:flex;gap:8px;align-items:center;padding:0 18px 16px;font:400 14.5px var(--mono)}
+.input-row label{color:var(--amber);white-space:nowrap}
+.input-row input{flex:1;min-width:0;background:transparent;border:0;color:var(--paper);font:inherit;caret-color:var(--amber);padding:4px 0}
+.input-row input::placeholder{color:#5d6680}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 18px}
+.chips button{font:400 12.5px var(--mono);color:var(--muted);background:none;border:1px solid var(--line);border-radius:4px;padding:4px 9px;cursor:pointer}
+.chips button:hover{color:var(--paper);border-color:var(--muted)}
 
-  /* ---------- nav ---------- */
-  nav{
-    position:fixed; top:0; left:0; right:0; z-index:50;
-    backdrop-filter:blur(14px);
-    background:rgba(9,12,22,.72);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:1180px; margin:0 auto; padding:16px 32px;
-    display:flex; align-items:center; justify-content:space-between;
-  }
-  @media (max-width:720px){ .nav-inner{ padding:14px 20px; } }
-  .brand{ display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; }
-  .brand-dot{ width:8px; height:8px; border-radius:50%; background:var(--amber); box-shadow:0 0 10px var(--amber); }
-  .navlinks{ display:flex; gap:32px; font-size:13.5px; }
-  .navlinks a{ color:var(--muted); font-family:'JetBrains Mono',monospace; letter-spacing:.04em; transition:color .2s; position:relative; }
-  .navlinks a:hover{ color:var(--text); }
-  .navlinks a::after{
-    content:''; position:absolute; left:0; bottom:-6px; height:1px; width:0%;
-    background:var(--amber); transition:width .25s ease;
-  }
-  .navlinks a:hover::after{ width:100%; }
-  @media (max-width:720px){ .navlinks{ display:none; } }
-  .nav-cta{
-    font-family:'JetBrains Mono',monospace; font-size:12px; padding:8px 16px;
-    border:1px solid var(--line-strong); border-radius:100px; color:var(--text);
-    transition:all .2s;
-  }
-  .nav-cta:hover{ border-color:var(--amber); color:var(--amber); }
+.intro h1{font:600 clamp(40px,6vw,64px)/1.02 var(--mono);letter-spacing:-.03em;margin:0 0 20px}
+.intro h1 .cur{display:inline-block;width:.55em;height:.9em;background:var(--amber);vertical-align:-.08em;margin-left:.08em;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.intro h1 .cur{animation:none}}
+.intro p{color:var(--muted);margin:0 0 14px;max-width:46ch}
+.intro p strong{color:var(--paper);font-weight:500}
+.avail{display:flex;align-items:center;gap:10px;font:400 14px var(--mono);color:var(--paper);margin:22px 0 26px}
+.avail::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 4px rgba(127,216,190,.15)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;font:500 15px var(--mono);text-decoration:none;padding:12px 18px;border-radius:6px;border:1px solid var(--line);color:var(--paper);background:transparent;cursor:pointer}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1c2130}
+.btn.primary:hover{background:#ffc266}
+details.cv{position:relative}
+details.cv summary{list-style:none}
+details.cv summary::-webkit-details-marker{display:none}
+details.cv[open] summary{border-radius:6px 6px 0 0}
+.cv-menu{position:absolute;left:0;top:100%;min-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:0 6px 6px 6px;padding:6px;z-index:3;width:max-content}
+.cv-menu a{display:block;padding:9px 12px;text-decoration:none;font:400 14px var(--mono);border-radius:4px}
+.cv-menu a:hover{background:#2c3448}
+.cv-menu small{display:block;color:var(--muted);font:400 12.5px var(--sans)}
 
-  /* ---------- route line (signature element) ---------- */
-  .route-rail{
-    position:absolute; left:0; top:0; width:60px; height:100vh;
-    display:none;
-  }
-  @media (min-width:1040px){ .route-rail{ display:block; } }
-  .route-line{
-    position:absolute; left:29px; top:0; width:var(--route-w); height:100%;
-    background:linear-gradient(to bottom, transparent, var(--line-strong) 4%, var(--line-strong) 96%, transparent);
-  }
-  .route-progress{
-    position:absolute; left:29px; top:0; width:var(--route-w); height:0%;
-    background:linear-gradient(to bottom, var(--amber), var(--cyan));
-    box-shadow:0 0 12px rgba(245,166,35,.5);
-    transition:height .1s linear;
-  }
-  .waypoint{
-    position:absolute; left:29px; transform:translate(-50%,-50%);
-    width:13px; height:13px; border-radius:50%;
-    background:var(--bg); border:2px solid var(--muted-2);
-    transition:all .4s cubic-bezier(.2,.9,.3,1.2);
-    z-index:3;
-  }
-  .waypoint.active{
-    border-color:var(--amber); background:var(--amber);
-    box-shadow:0 0 0 4px rgba(245,166,35,.15), 0 0 16px rgba(245,166,35,.6);
-  }
-  .waypoint-label{
-    position:absolute; left:24px; top:50%; transform:translateY(-50%);
-    font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted-2);
-    white-space:nowrap; letter-spacing:.06em; transition:color .4s;
-  }
-  .waypoint.active + .waypoint-label, .waypoint.active ~ .waypoint-label{}
-  .wp-label-active{ color:var(--amber) !important; }
+/* sections */
+section{padding:88px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head h2{font:600 clamp(26px,3.4vw,34px)/1.15 var(--mono);letter-spacing:-.02em;margin:0}
+.sec-head p{color:var(--muted);margin:0;max-width:60ch}
+.cmd{font:400 14px var(--mono);color:var(--amber)}
 
-  /* ---------- hero ---------- */
-  .hero{
-    min-height:100vh; display:flex; flex-direction:column; justify-content:center;
-    position:relative; padding:140px 0 100px;
-  }
-  .eyebrow{
-    display:inline-flex; align-items:center; gap:8px;
-    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--cyan);
-    letter-spacing:.08em; margin-bottom:28px; text-transform:uppercase;
-    border:1px solid rgba(52,214,196,.25); background:rgba(52,214,196,.06);
-    padding:7px 14px; border-radius:100px; width:fit-content;
-  }
-  .eyebrow .pulse{
-    width:6px; height:6px; border-radius:50%; background:var(--cyan);
-    box-shadow:0 0 8px var(--cyan); animation:pulse 1.8s infinite;
-  }
-  @keyframes pulse{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.4; transform:scale(1.4);} }
+/* projects */
+.proj{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:56px;align-items:center;padding:20px 0 72px}
+.proj:last-child{padding-bottom:0}
+.proj.flip .media{order:-1}
+.proj.code-proj{grid-template-columns:minmax(0,.8fr) minmax(0,1.35fr)}
+@media (max-width:900px){.proj,.proj.flip,.proj.code-proj{grid-template-columns:minmax(0,1fr);gap:28px}.proj.flip .media{order:0}}
+.proj h3{font:600 26px/1.2 var(--mono);margin:0 0 6px;letter-spacing:-.01em}
+.proj .role{font:400 14px var(--mono);color:var(--muted);margin:0 0 18px}
+.proj p{margin:0 0 16px;max-width:56ch}
+.proj ul{margin:0 0 20px;padding:0;list-style:none}
+.proj li{padding-left:22px;position:relative;margin:6px 0;color:var(--paper)}
+.proj li::before{content:"›";position:absolute;left:4px;color:var(--amber);font-family:var(--mono)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.tags span{font:400 12.5px var(--mono);color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:2px 7px}
+.links{display:flex;flex-wrap:wrap;gap:18px;font:500 14.5px var(--mono)}
+.links a{color:var(--amber);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.links a:hover{text-decoration-thickness:2px}
+.note{font-size:14px;color:var(--muted)}
+.passed{display:inline-flex;gap:8px;align-items:center;font:500 14px var(--mono);color:var(--signal);margin:0 0 16px}
 
-  h1.hero-title{
-    font-size:clamp(38px, 6.2vw, 76px); font-weight:700; line-height:1.04;
-    letter-spacing:-.02em; max-width:920px;
-  }
-  .hero-title .line{ display:block; }
-  .hero-title .accent-text{ color:var(--amber); font-style:italic; font-weight:600; }
+/* tuokaa: stacked app windows */
+.stack3{position:relative;aspect-ratio:1.25/1;max-width:640px;margin:0 auto;width:100%}
+.win{position:absolute;margin:0;width:62%;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#141824;box-shadow:0 24px 50px -20px rgba(0,0,0,.75)}
+.win img{display:block;width:100%;height:auto}
+.win .chrome{height:22px;display:flex;align-items:center;gap:5px;padding:0 10px;border-bottom:1px solid var(--line)}
+.win .chrome i{width:7px;height:7px;border-radius:50%;background:#3a4359;display:block}
+.w1{left:0;top:0;z-index:1}
+.w2{left:19%;top:14%;z-index:2}
+.w3{left:38%;top:28%;z-index:3}
 
-  .role-rotator{
-    margin-top:22px; font-size:clamp(16px,2.4vw,22px); color:var(--muted);
-    font-family:'JetBrains Mono',monospace; min-height:32px; display:flex; align-items:center; gap:10px;
-  }
-  .role-rotator .caret{
-    display:inline-block; width:2px; height:20px; background:var(--amber);
-    animation:blink 1s steps(1) infinite;
-  }
-  @keyframes blink{ 50%{ opacity:0; } }
+/* healthband: browser frame + flow */
+.browser{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#141824;box-shadow:0 24px 50px -20px rgba(0,0,0,.75)}
+.browser .url{display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--muted)}
+.browser .url span{background:#1c2130;border:1px solid var(--line);border-radius:4px;padding:3px 10px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.browser img{display:block;width:100%;height:auto;aspect-ratio:959/560;object-fit:cover;object-position:top}
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:18px 0 0;font:400 13px var(--mono);color:var(--muted)}
+.flow b{color:var(--paper);font-weight:500;border:1px solid var(--line);border-radius:4px;padding:4px 8px;background:var(--panel)}
+.flow i{font-style:normal;color:var(--amber)}
 
-  .hero-sub{
-    margin-top:26px; max-width:560px; color:var(--muted); font-size:16px; line-height:1.75;
-  }
-  .hero-sub b{ color:var(--text); font-weight:600; }
+/* rtos: code panel */
+.code{background:#141824;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -20px rgba(0,0,0,.75)}
+.code .file{padding:9px 14px;border-bottom:1px solid var(--line);font:400 12.5px var(--mono);color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.code pre{margin:0;padding:16px 0;overflow-x:auto;font:400 12.5px/1.7 var(--mono)}
+.code code{display:block;min-width:max-content}
+.code .ln{display:inline-block;width:46px;text-align:right;padding-right:16px;color:#566079;user-select:none}
+.code .k{color:#c9a2ff}.code .f{color:var(--amber)}.code .s{color:var(--signal)}.code .n{color:#8fb8ff}.code .c{color:#6c7690}
+.tasks{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.tasks div{padding:12px 14px;border-right:1px solid var(--line);font:400 12.5px var(--mono);color:var(--muted)}
+.tasks div:last-child{border-right:0}
+.tasks b{display:block;color:var(--paper);font-weight:500;font-size:13.5px}
+@media (max-width:520px){.tasks{grid-template-columns:repeat(2,1fr)}.tasks div:nth-child(2){border-right:0}.tasks div:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
-  .hero-ctas{ display:flex; gap:14px; margin-top:40px; flex-wrap:wrap; }
-  .btn{
-    font-family:'JetBrains Mono',monospace; font-size:13.5px; padding:14px 26px;
-    border-radius:8px; display:inline-flex; align-items:center; gap:8px;
-    transition:all .25s cubic-bezier(.2,.8,.3,1); cursor:pointer; border:1px solid transparent;
-  }
-  .btn-primary{ background:var(--amber); color:#12130f; font-weight:600; }
-  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 10px 30px -8px rgba(245,166,35,.5); }
-  .btn-ghost{ border-color:var(--line-strong); color:var(--text); }
-  .btn-ghost:hover{ border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px); }
+.more{margin-top:8px;padding-top:28px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:10px 28px;align-items:baseline;color:var(--muted);font-size:15px}
+.more a{color:var(--paper);font-family:var(--mono);font-size:14px}
 
-  .hero-stats{
-    margin-top:70px; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
-    border-top:1px solid var(--line); padding-top:28px; max-width:720px;
-  }
-  @media (max-width:640px){ .hero-stats{ grid-template-columns:repeat(2,1fr); gap:24px; } }
-  .stat-num{ font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:700; color:var(--text); }
-  .stat-num span{ color:var(--amber); }
-  .stat-label{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted-2); margin-top:4px; letter-spacing:.04em; text-transform:uppercase; }
+/* stack by layer */
+.layers{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+@media (max-width:900px){.layers{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.layers{grid-template-columns:1fr}}
+.layer{padding:24px 22px;border-right:1px solid var(--line);background:var(--bg)}
+.layer:last-child{border-right:0}
+@media (max-width:900px){.layer:nth-child(2){border-right:0}.layer:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:520px){.layer{border-right:0;border-bottom:1px solid var(--line)}.layer:last-child{border-bottom:0}}
+.layer h3{font:600 17px var(--mono);margin:0 0 4px}
+.layer .where{font-size:14px;color:var(--muted);margin:0 0 16px}
+.layer ul{list-style:none;margin:0;padding:0;font:400 14.5px/1.9 var(--mono)}
 
-  /* section shared */
-  section{ padding:110px 0; }
-  .section-head{ margin-bottom:56px; max-width:640px; }
-  .kicker{
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber);
-    letter-spacing:.12em; text-transform:uppercase; margin-bottom:14px; display:block;
-  }
-  h2.section-title{ font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,4vw,42px); font-weight:600; letter-spacing:-.01em; }
-  .section-desc{ margin-top:16px; color:var(--muted); font-size:15.5px; max-width:560px; }
+/* timeline */
+.timeline{list-style:none;margin:0;padding:0;max-width:760px}
+.timeline li{display:grid;grid-template-columns:130px 1fr;gap:24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.timeline li:last-child{border-bottom:0}
+.timeline time{font:500 14px var(--mono);color:var(--amber);padding-top:2px}
+.timeline .next time{color:var(--muted)}
+.timeline strong{font-weight:500}
+.timeline span{display:block;color:var(--muted);font-size:15px}
+@media (max-width:520px){.timeline li{grid-template-columns:1fr;gap:4px}}
 
-  /* ---------- about ---------- */
-  .about-grid{ display:grid; grid-template-columns:1.1fr .9fr; gap:64px; align-items:start; }
-  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; gap:40px; } }
-  .about-text p{ color:var(--muted); font-size:15.5px; margin-bottom:18px; line-height:1.85; }
-  .about-text b{ color:var(--text); font-weight:600; }
-  .about-text a.inline-link{ color:var(--cyan); border-bottom:1px solid rgba(52,214,196,.35); }
-
-  .fact-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px;
-    padding:26px; margin-bottom:16px;
-  }
-  .fact-card .fact-k{ font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted-2); text-transform:uppercase; letter-spacing:.06em; }
-  .fact-card .fact-v{ font-family:'Space Grotesk',sans-serif; font-size:18px; font-weight:600; margin-top:6px; }
-  .fact-card .fact-sub{ font-size:13px; color:var(--muted); margin-top:4px; }
-
-  .lang-row{ display:flex; gap:10px; margin-top:6px; flex-wrap:wrap; }
-  .lang-pill{
-    font-family:'JetBrains Mono',monospace; font-size:11.5px; padding:6px 12px;
-    border:1px solid var(--line-strong); border-radius:100px; color:var(--muted);
-  }
-
-  /* ---------- projects ---------- */
-  .project-card{
-    border:1px solid var(--line); border-radius:18px; background:var(--surface);
-    overflow:hidden; margin-bottom:28px; transition:border-color .3s, transform .3s;
-    position:relative;
-  }
-  .project-card:hover{ border-color:rgba(245,166,35,.35); transform:translateY(-3px); }
-  .project-featured{
-    display:grid; grid-template-columns:1fr 1fr;
-  }
-  @media (max-width:860px){ .project-featured{ grid-template-columns:1fr; } }
-  .project-visual{
-    background:
-      radial-gradient(circle at 30% 20%, rgba(245,166,35,.18), transparent 55%),
-      radial-gradient(circle at 80% 80%, rgba(52,214,196,.14), transparent 55%),
-      linear-gradient(145deg, #0d1224, #141b33);
-    padding:38px; display:flex; flex-direction:column; justify-content:space-between;
-    min-height:280px; position:relative; overflow:hidden;
-  }
-  .mock-browser{
-    background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:10px; overflow:hidden;
-    box-shadow:0 30px 60px -20px rgba(0,0,0,.6);
-  }
-  .mock-topbar{ display:flex; gap:6px; padding:9px 12px; border-bottom:1px solid var(--line); }
-  .mock-dot{ width:8px; height:8px; border-radius:50%; background:var(--line-strong); }
-  .mock-body{ padding:16px; }
-  .mock-line{ height:8px; border-radius:4px; background:var(--line-strong); margin-bottom:8px; }
-  .mock-order-row{
-    display:flex; justify-content:space-between; align-items:center;
-    font-family:'JetBrains Mono',monospace; font-size:10.5px; color:var(--muted);
-    padding:8px 0; border-bottom:1px dashed var(--line);
-  }
-  .status-chip{
-    font-family:'JetBrains Mono',monospace; font-size:9.5px; padding:3px 8px; border-radius:100px;
-    background:rgba(52,214,196,.12); color:var(--cyan); border:1px solid rgba(52,214,196,.3);
-  }
-
-  .project-body{ padding:38px; }
-  .project-tag{
-    font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--amber);
-    letter-spacing:.06em; text-transform:uppercase;
-  }
-  .project-title{ font-family:'Space Grotesk',sans-serif; font-size:26px; font-weight:600; margin-top:10px; }
-  .project-desc{ color:var(--muted); font-size:14.5px; margin-top:14px; line-height:1.75; }
-  .project-metrics{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:26px; }
-  .metric{ border-top:1px solid var(--line); padding-top:10px; }
-  .metric-v{ font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:19px; color:var(--text); }
-  .metric-l{ font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--muted-2); margin-top:2px; text-transform:uppercase; }
-  .tech-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top:26px; }
-  .tech-pill{
-    font-family:'JetBrains Mono',monospace; font-size:11px; padding:6px 11px;
-    border:1px solid var(--line-strong); border-radius:6px; color:var(--muted);
-  }
-  .project-links{ display:flex; gap:20px; margin-top:28px; }
-  .project-link{
-    font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--text);
-    display:flex; align-items:center; gap:6px; border-bottom:1px solid var(--line-strong); padding-bottom:2px;
-    transition:color .2s, border-color .2s;
-  }
-  .project-link:hover{ color:var(--amber); border-color:var(--amber); }
-
-  .minor-projects{ display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
-  @media (max-width:720px){ .minor-projects{ grid-template-columns:1fr; } }
-  .minor-card{
-    border:1px solid var(--line); border-radius:14px; padding:26px; background:var(--surface);
-    transition:border-color .3s, transform .3s;
-  }
-  .minor-card:hover{ border-color:var(--line-strong); transform:translateY(-2px); }
-  .minor-card .project-title{ font-size:19px; }
-  .minor-card .project-desc{ font-size:13.5px; }
-
-  /* ---------- skills ---------- */
-  .skills-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:16px; overflow:hidden; }
-  @media (max-width:860px){ .skills-grid{ grid-template-columns:repeat(2,1fr); } }
-  @media (max-width:560px){ .skills-grid{ grid-template-columns:1fr; } }
-  .skill-cell{ background:var(--surface); padding:28px 26px; }
-  .skill-cell-head{ display:flex; align-items:center; gap:10px; margin-bottom:16px; }
-  .skill-icon{
-    width:34px; height:34px; border-radius:9px; display:flex; align-items:center; justify-content:center;
-    background:rgba(245,166,35,.1); border:1px solid rgba(245,166,35,.25); color:var(--amber);
-    font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:14px;
-  }
-  .skill-cell-title{ font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; }
-  .skill-tags{ display:flex; flex-wrap:wrap; gap:8px; }
-  .skill-tag{
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--muted);
-    padding:5px 10px; border:1px solid var(--line-strong); border-radius:6px;
-    transition:all .2s;
-  }
-  .skill-tag:hover{ color:var(--text); border-color:var(--cyan); }
-
-  /* ---------- contact ---------- */
-  .contact-wrap{
-    border:1px solid var(--line); border-radius:22px; padding:64px 56px; text-align:center;
-    background:
-      radial-gradient(500px 300px at 50% 0%, rgba(245,166,35,.08), transparent 70%),
-      var(--surface);
-    position:relative; overflow:hidden;
-  }
-  @media (max-width:640px){ .contact-wrap{ padding:44px 26px; } }
-  .contact-eta{
-    font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--cyan); letter-spacing:.08em;
-    text-transform:uppercase; margin-bottom:18px;
-  }
-  h2.contact-title{
-    font-family:'Space Grotesk',sans-serif; font-size:clamp(30px,5vw,50px); font-weight:600;
-    letter-spacing:-.02em; max-width:680px; margin:0 auto;
-  }
-  .contact-title .accent-text{ color:var(--amber); font-style:italic; }
-  .contact-sub{ color:var(--muted); max-width:480px; margin:20px auto 0; font-size:15px; }
-  .contact-ctas{ display:flex; gap:14px; justify-content:center; margin-top:38px; flex-wrap:wrap; }
-
-  .contact-links{
-    display:flex; justify-content:center; gap:36px; margin-top:56px; flex-wrap:wrap;
-    border-top:1px solid var(--line); padding-top:36px;
-  }
-  .contact-link-item a{
-    font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--muted);
-    display:flex; align-items:center; gap:8px; transition:color .2s;
-  }
-  .contact-link-item a:hover{ color:var(--amber); }
-  .clip-copy{ cursor:pointer; }
-
-  footer{
-    padding:36px 0 50px; text-align:center; color:var(--muted-2);
-    font-family:'JetBrains Mono',monospace; font-size:12px;
-  }
-
-  /* reveal on scroll — visible by default (progressive enhancement);
-     JS opts elements into the hidden pre-state so content never
-     depends on JS/IntersectionObserver to be reachable */
-  .reveal{ opacity:1; transform:none; transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
-  .reveal.pre{ opacity:0; transform:translateY(28px); }
-  .reveal.in{ opacity:1; transform:translateY(0); }
-
-  /* focus visibility */
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--amber); outline-offset:3px; border-radius:4px; }
-
-  /* toast */
-  #toast{
-    position:fixed; bottom:28px; left:50%; transform:translateX(-50%) translateY(20px);
-    background:var(--surface-2); border:1px solid var(--line-strong); color:var(--text);
-    font-family:'JetBrains Mono',monospace; font-size:13px; padding:12px 20px; border-radius:10px;
-    opacity:0; pointer-events:none; transition:all .3s; z-index:100; display:flex; align-items:center; gap:8px;
-  }
-  #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
-  .case-study{margin-top:20px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);}
-  .case-study .project-title{margin:7px 0 12px;}
-  .case-flow{display:flex;align-items:stretch;gap:12px;margin:18px 0;}
-  .case-flow>div{flex:1;min-width:0;background:var(--bg-2);border:1px solid var(--line-strong);padding:14px;border-radius:10px;}
-  .case-flow>div strong{display:block;color:var(--text);font-size:13px;}
-  .case-flow small{display:block;color:var(--muted);font-size:12px;margin-top:5px;}
-  .case-flow>span{align-self:center;color:var(--cyan);}
-  .case-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
-  .case-columns h4{font-size:14px;color:var(--text);margin-bottom:5px;}
-  .case-columns ul{padding-left:17px;font-size:13px;color:var(--muted);line-height:1.75;}
-  .case-note{font-size:12px;color:var(--muted);margin:14px 0 0;}
-  @media(max-width:720px){.case-flow{flex-direction:column;}.case-flow>span{transform:rotate(90deg);}.case-columns{grid-template-columns:1fr;}.case-study{padding:18px;}}
+/* contact */
+.contact h2{font:600 clamp(30px,4.6vw,48px)/1.1 var(--mono);letter-spacing:-.02em;margin:0 0 14px;max-width:18ch}
+.contact p{color:var(--muted);max-width:52ch;margin:0 0 30px}
+.contact .mail{font:500 clamp(18px,2.6vw,24px) var(--mono);color:var(--amber);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;word-break:break-all}
+.contact .row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font:400 13px var(--mono)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 </style>
 </head>
 <body>
+<a class="skip" href="#work">Skip to projects</a>
 
-<canvas id="bgcanvas"></canvas>
-<div class="glow-field"></div>
-<div class="grain"></div>
-
-<nav>
-  <div class="nav-inner">
-    <div class="brand"><span class="brand-dot"></span> RAFY.DEV</div>
-    <div class="navlinks">
-      <a href="#about">01 · About</a>
-      <a href="#projects">02 · Projects</a>
-      <a href="#skills">03 · Skills</a>
-      <a href="#contact">04 · Contact</a>
-    </div>
-    <a class="nav-cta" href="#contact">Get in touch</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="prompt" href="#top"><b>rafy@mikkeli</b>:~$</a>
+    <nav aria-label="Sections">
+      <a href="#work">work</a>
+      <a href="#stack">stack</a>
+      <a href="#path">path</a>
+      <a class="keep" href="#contact">contact</a>
+    </nav>
   </div>
-</nav>
+</header>
 
-<div class="route-rail" id="routeRail">
-  <div class="route-line"></div>
-  <div class="route-progress" id="routeProgress"></div>
-  <div class="waypoint" data-wp="about"></div>
-  <span class="waypoint-label" data-wp-label="about">STOP 01 · ORIGIN</span>
-  <div class="waypoint" data-wp="projects"></div>
-  <span class="waypoint-label" data-wp-label="projects">STOP 02 · IN TRANSIT</span>
-  <div class="waypoint" data-wp="skills"></div>
-  <span class="waypoint-label" data-wp-label="skills">STOP 03 · CHECKPOINT</span>
-  <div class="waypoint" data-wp="contact"></div>
-  <span class="waypoint-label" data-wp-label="contact">STOP 04 · DESTINATION</span>
-</div>
-
-<main class="shell">
-
-  <!-- HERO -->
-  <section class="hero" id="hero">
-    <div class="eyebrow"><span class="pulse"></span> OPEN TO JUNIOR DEVELOPER, TRAINEE &amp; PROJECT OPPORTUNITIES · FINLAND</div>
-    <h1 class="hero-title display">
-      <span class="line">I build practical</span>
-      <span class="line"><span class="accent-text">web, mobile</span> and</span>
-      <span class="line">connected systems.</span>
-    </h1>
-    <div class="role-rotator"><span id="roleText">Full-Stack Developer</span><span class="caret"></span></div>
-    <p class="hero-sub">I'm Rafy, a software developer and IoT engineering student at Savonia University of Applied Sciences.
-      I work with React, Node.js, PostgreSQL and connected devices. Explore an independent commerce platform,
-      an MQTT-connected dashboard prototype and an ESP32 FreeRTOS application.</p>
-    <div class="hero-ctas">
-      <a class="btn btn-primary" href="#projects">View my work →</a>
-      <a class="btn btn-ghost" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">Explore GitHub ↗</a>
-    </div>
-
-    <div class="hero-stats">
-      <div><div class="stat-num display"><span>3</span></div><div class="stat-label">Tuokaa client platforms</div></div>
-      <div><div class="stat-num display"><span>82</span></div><div class="stat-label">HealthBand checks passed*</div></div>
-      <div><div class="stat-num display"><span>4</span></div><div class="stat-label">FreeRTOS tasks</div></div>
-      <div><div class="stat-num display"><span>2027</span></div><div class="stat-label">Expected graduation</div></div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="reveal">
-    <div class="section-head">
-      <span class="kicker">01 / About</span>
-      <h2 class="section-title display">From product development to connected systems.</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>I'm studying <b>IoT Engineering</b> at Savonia University of Applied Sciences in Finland, with expected graduation in 2027.</p>
-        <p>My independent project, <b>Tuokaa</b>, has given me practical experience in multi-role applications, mobile development, APIs, database-backed workflows, payment integration and quality assurance. The platform is in pre-launch development and testing; its commercial implementation remains private.</p>
-        <p>My academic work explores software beyond the browser, including ESP32 simulation, MQTT, FreeRTOS and real-time monitoring. I use AI-assisted development alongside code review, testing and documentation, and I am interested in learning from experienced engineering teams.</p>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="intro">
+        <h1>Rafy Md Mehrab Hasan<span class="cur" aria-hidden="true"></span></h1>
+        <p><strong>IoT engineering student at Savonia University of Applied Sciences</strong>, working from the microcontroller up to the app on your phone.</p>
+        <p>I built Tuokaa, a food delivery platform with web, iOS and Android apps, and I write C++ for ESP32 boards running FreeRTOS.</p>
+        <div class="avail">Open to junior and trainee roles for summer 2027</div>
+        <div class="actions">
+          <details class="cv">
+            <summary class="btn primary">Download CV</summary>
+            <div class="cv-menu" role="menu">
+              <a role="menuitem" href="cv/Rafy_Mehrab_CV_Full_Stack.pdf" download>Full-stack CV<small>Web, backend and mobile roles</small></a>
+              <a role="menuitem" href="cv/Rafy_Mehrab_CV_IoT_Embedded.pdf" download>IoT &amp; embedded CV<small>ESP32, firmware and IoT roles</small></a>
+            </div>
+          </details>
+          <a class="btn" href="mailto:rafymehrab2000@gmail.com">Email me</a>
+        </div>
       </div>
-      <div>
-        <div class="fact-card">
-          <div class="fact-k mono">Currently</div>
-          <div class="fact-v display">Founder &amp; Full-Stack Dev, Tuokaa</div>
-          <div class="fact-sub">Independent product · Pre-launch testing</div>
-        </div>
-        <div class="fact-card">
-          <div class="fact-k mono">Studying</div>
-          <div class="fact-v display">B.Eng. IoT Engineering</div>
-          <div class="fact-sub">Savonia University of Applied Sciences · 2023–2027</div>
-        </div>
-        <div class="fact-card">
-          <div class="fact-k mono">Languages</div>
-          <div class="lang-row">
-            <span class="lang-pill">Bengali — Native</span>
-            <span class="lang-pill">English — Fluent</span>
-            <span class="lang-pill">Finnish — Conversational</span>
-          </div>
+
+      <div class="term" role="region" aria-label="Interactive terminal">
+        <div class="term-top"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>rafy@mikkeli: ~ — bash</div>
+        <div class="term-body" id="out" aria-live="polite"></div>
+        <form class="input-row" id="cmdform" autocomplete="off">
+          <label for="cmd">$</label>
+          <input id="cmd" name="cmd" spellcheck="false" placeholder="type a command, e.g. projects">
+        </form>
+        <div class="chips" aria-label="Quick commands">
+          <button type="button" data-cmd="projects">projects</button>
+          <button type="button" data-cmd="stack">stack</button>
+          <button type="button" data-cmd="status">status</button>
+          <button type="button" data-cmd="cv">cv</button>
+          <button type="button" data-cmd="contact">contact</button>
+          <button type="button" data-cmd="help">help</button>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- PROJECTS -->
-  <section id="projects" class="reveal">
-    <div class="section-head">
-      <span class="kicker">02 / Selected work</span>
-      <h2 class="section-title display">Projects with technical evidence.</h2>
-      <p class="section-desc">Commercial product development and public academic projects. Each includes a relevant demo, case study or source repository.</p>
-    </div>
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmd">$ ls ~/work</span>
+        <h2>Things I've built</h2>
+      </div>
 
-    <div class="project-card project-featured">
-      <div class="project-visual">
+      <article class="proj" id="tuokaa-case-study">
         <div>
-          <div class="project-tag mono">Commercial project · Illustrative preview</div>
-          <div class="mock-browser" style="margin-top:20px;">
-            <div class="mock-topbar">
-              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-              <span class="mono" style="margin-left:auto; font-size:9px; color:var(--muted-2);">app.tuokaa.fi</span>
-            </div>
-            <div class="mock-body">
-              <div class="mock-line" style="width:60%"></div>
-              <div class="mock-line" style="width:85%"></div>
-              <div class="mock-order-row">
-                <span>Sample order A</span>
-                <span class="status-chip">DELIVERED</span>
-              </div>
-              <div class="mock-order-row">
-                <span>Sample order B</span>
-                <span class="status-chip" style="background:rgba(245,166,35,.12); color:var(--amber); border-color:rgba(245,166,35,.3);">EN ROUTE</span>
-              </div>
-              <div class="mock-order-row" style="border-bottom:none;">
-                <span>Sample order C</span>
-                <span class="status-chip">DELIVERED</span>
-              </div>
+          <h3>Tuokaa</h3>
+          <p class="role">Founder and full-stack developer · Aug 2026 – present</p>
+          <p>A food delivery marketplace for Mikkeli that connects customers, restaurants and couriers. I build the customer app for web, iOS and Android, the restaurant, courier and admin tools, and the backend they all share.</p>
+          <ul>
+            <li>React and Capacitor clients from one codebase, shipped through TestFlight</li>
+            <li>Node.js and Express API on PostgreSQL with Prisma</li>
+            <li>Stripe Connect payments with webhooks; live order tracking over Socket.IO</li>
+            <li>Playwright and Jest tests in CI before every release</li>
+          </ul>
+          <div class="tags"><span>React</span><span>Capacitor</span><span>Node.js</span><span>PostgreSQL</span><span>Prisma</span><span>Stripe</span><span>Socket.IO</span><span>Playwright</span></div>
+          <p class="note">In pre-launch testing with 8 restaurants. The source code is private; the screens here are from the live site.</p>
+          <div class="links"><a href="https://tuokaa.fi/" target="_blank" rel="noopener">Open tuokaa.fi</a></div>
+        </div>
+        <div class="media">
+          <div class="stack3">
+            <figure class="win w1"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/tuokaa-browse.webp" width="767" height="696" alt="Tuokaa food categories and AI assistant banner"></figure>
+            <figure class="win w2"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/tuokaa-menu.webp" width="767" height="696" alt="Tuokaa restaurant menu with dish categories"></figure>
+            <figure class="win w3"><div class="chrome"><i></i><i></i><i></i></div><img src="assets/tuokaa-home.webp" width="767" height="696" alt="Tuokaa home screen with search and top restaurants"></figure>
+          </div>
+        </div>
+      </article>
+
+      <article class="proj flip" id="healthband">
+        <div>
+          <h3>Savonia AI HealthBand</h3>
+          <p class="role">Academic IoT prototype · 2026</p>
+          <p>A wearable-monitoring prototype: simulated ESP32-S3 sensor data travels over MQTT to a web dashboard, and a server-side Gemini integration explains the readings.</p>
+          <p class="passed">✓ 82 documented checks passed</p>
+          <p class="note">15 unit and security checks plus 67 browser checks, run on 15 December 2026 with synthetic data. Architecture, deployment and test steps are in the repository.</p>
+          <div class="links">
+            <a href="https://savonia-healthband.vercel.app/" target="_blank" rel="noopener">Live prototype</a>
+            <a href="https://github.com/rafymehrab2000-sketch/savonia-healthband" target="_blank" rel="noopener">Source and docs</a>
+          </div>
+        </div>
+        <div class="media">
+          <div class="browser">
+            <div class="url"><span>savonia-healthband.vercel.app</span></div>
+            <img src="assets/healthband.webp" width="959" height="870" alt="HealthBand dashboard with a digital human overview and AI mode toggle">
+          </div>
+          <div class="flow" aria-label="Data flow"><b>ESP32-S3</b><i>→</i><b>MQTT</b><i>→</i><b>Dashboard</b><i>→</i><b>Gemini</b></div>
+        </div>
+      </article>
+
+      <article class="proj code-proj" id="freertos">
+        <div>
+          <h3>ESP32 FreeRTOS Simon game</h3>
+          <p class="role">Real Time Systems course project · 2026</p>
+          <p>A memory game on a simulated ESP32-S3. Four tasks share the work, two queues carry button presses and feedback, and two mutexes guard the display and game state.</p>
+          <p>I tested the correct-input, wrong-input, timeout and reset paths in Wokwi.</p>
+          <div class="tags"><span>C++</span><span>FreeRTOS</span><span>ESP32-S3</span><span>Wokwi</span></div>
+          <div class="links"><a href="https://github.com/rafymehrab2000-sketch/RTOS-Course-2026/tree/main/Project" target="_blank" rel="noopener">Read the code</a></div>
+        </div>
+        <div class="media">
+          <div class="code">
+            <div class="file"><span>Simon_Memory_Game.ino</span><span>setup()</span></div>
+<pre><code><span class="ln">256</span>inputQueue    = <span class="f">xQueueCreate</span>(<span class="n">10</span>, <span class="k">sizeof</span>(ButtonEvent));
+<span class="ln">257</span>feedbackQueue = <span class="f">xQueueCreate</span>(<span class="n">10</span>, <span class="k">sizeof</span>(FeedbackCmd));
+<span class="ln">258</span>lcdMutex      = <span class="f">xSemaphoreCreateMutex</span>();
+<span class="ln">259</span>stateMutex    = <span class="f">xSemaphoreCreateMutex</span>();
+<span class="ln"></span>
+<span class="ln">266</span>ok = ok &amp;&amp; <span class="f">xTaskCreatePinnedToCore</span>(InputTask, <span class="s">"Input"</span>, <span class="n">3072</span>, NULL, <span class="n">3</span>, NULL, <span class="n">1</span>) == pdPASS;
+<span class="ln">267</span>ok = ok &amp;&amp; <span class="f">xTaskCreatePinnedToCore</span>(GameTask, <span class="s">"Game"</span>, <span class="n">4096</span>, NULL, <span class="n">2</span>, NULL, <span class="n">1</span>) == pdPASS;
+<span class="ln">268</span>ok = ok &amp;&amp; <span class="f">xTaskCreatePinnedToCore</span>(FeedbackTask, <span class="s">"Feedback"</span>, <span class="n">3072</span>, NULL, <span class="n">2</span>, NULL, <span class="n">1</span>) == pdPASS;
+<span class="ln">269</span>ok = ok &amp;&amp; <span class="f">xTaskCreatePinnedToCore</span>(StatusTask, <span class="s">"Status"</span>, <span class="n">3072</span>, NULL, <span class="n">1</span>, NULL, <span class="n">1</span>) == pdPASS;</code></pre>
+            <div class="tasks">
+              <div><b>Input</b>priority 3</div>
+              <div><b>Game</b>priority 2</div>
+              <div><b>Feedback</b>priority 2</div>
+              <div><b>Status</b>priority 1</div>
             </div>
           </div>
         </div>
-        <div class="mono" style="font-size:10.5px; color:var(--muted-2); margin-top:24px;">
-          Order tracking preview (demo data) · Socket.io
-        </div>
-      </div>
-      <div class="project-body">
-        <div class="project-tag mono">Founder · Full-Stack</div>
-        <div class="project-title display">Tuokaa — Food Delivery Platform</div>
-        <p class="project-desc">An independent food-delivery marketplace connecting customers, restaurants and couriers. My development work spans React web and mobile applications, backend APIs, relational data, payment integration, real-time updates and release testing. The commercial implementation is private; this portfolio describes only high-level engineering experience.</p>
-        <div class="project-metrics">
-          <div class="metric"><div class="metric-v display">Web</div><div class="metric-l mono">Client app</div></div>
-          <div class="metric"><div class="metric-v display">iOS</div><div class="metric-l mono">Client app</div></div>
-          <div class="metric"><div class="metric-v display">Android</div><div class="metric-l mono">Client app</div></div>
-        </div>
-        <div class="tech-row">
-          <span class="tech-pill">React / Vite</span>
-          <span class="tech-pill">Node.js</span>
-          <span class="tech-pill">PostgreSQL</span>
-          <span class="tech-pill">Stripe Connect</span>
-          <span class="tech-pill">Socket.io</span>
-          <span class="tech-pill">Capacitor</span>
-          <span class="tech-pill">iOS &amp; Android</span>
-          <span class="tech-pill">Prisma</span>
-          <span class="tech-pill">Railway</span>
-          <span class="tech-pill">Vercel</span>
-        </div>
-        <div class="project-links">
-          <a class="project-link" href="https://tuokaa.fi" target="_blank" rel="noopener">Visit live site ↗</a>
-          <a class="project-link" href="#tuokaa-case-study">Engineering case study ↓</a>
-        </div>
-      </div>
-    </div>
-
-    <section id="tuokaa-case-study" class="case-study" aria-labelledby="case-study-title">
-      <div class="project-tag mono">Tuokaa · Engineering case study</div>
-      <h3 id="case-study-title" class="project-title display">Building a multi-role commerce application</h3>
-      <p class="project-desc">The challenge was to connect customer, restaurant, courier and administration workflows across web and mobile experiences while keeping order information consistent.</p>
-      <div class="case-flow" aria-label="Conceptual application layers">
-        <div><strong>Customer &amp; partner apps</strong><small>Responsive interfaces and mobile experiences</small></div><span aria-hidden="true">→</span>
-        <div><strong>Application services</strong><small>API integration and workflow coordination</small></div><span aria-hidden="true">→</span>
-        <div><strong>Data &amp; integrations</strong><small>Relational data, payments and live updates</small></div>
-      </div>
-      <div class="case-columns">
-        <div><h4>My responsibilities</h4><ul><li>Web and mobile application development</li><li>Integration of backend and real-time features</li><li>Payment provider integration and release testing</li></ul></div>
-        <div><h4>Engineering focus</h4><ul><li>Consistent user experience across roles</li><li>Validating expected workflows and failure scenarios</li><li>Maintaining functionality during interface improvements</li></ul></div>
-      </div>
-      <p class="case-note">This is a conceptual overview, not an internal architecture or claim about production usage. Commercial code, implementation details and customer data are not shared.</p>
-    </section>
-    <div class="minor-projects">
-      <article class="minor-card">
-        <div class="project-tag mono">Academic project · IoT + AI</div>
-        <h3 class="project-title display">Savonia AI HealthBand</h3>
-        <p class="project-desc">A connected-monitoring prototype using simulated ESP32-S3 sensor data, MQTT, a web dashboard and a server-side Gemini integration. The repository includes architecture, deployment and reproducible test documentation.</p>
-        <p class="project-desc"><strong>82 documented checks passed:</strong> 15 unit/security and 67 browser checks on 15 Dec 2026. Synthetic data only; not a medical device.</p>
-        <div class="tech-row"><span class="tech-pill">ESP32</span><span class="tech-pill">MQTT</span><span class="tech-pill">JavaScript</span><span class="tech-pill">Gemini API</span><span class="tech-pill">Playwright</span></div>
-        <div class="project-links"><a class="project-link" href="https://savonia-healthband.vercel.app/" target="_blank" rel="noopener">Live prototype ↗</a><a class="project-link" href="https://github.com/rafymehrab2000-sketch/savonia-healthband" target="_blank" rel="noopener">Source &amp; documentation ↗</a></div>
       </article>
-      <article class="minor-card">
-        <div class="project-tag mono">Academic project · Embedded software</div>
-        <h3 class="project-title display">ESP32 FreeRTOS Memory Game</h3>
-        <p class="project-desc">A C++ memory game implemented on a simulated ESP32-S3 with four FreeRTOS tasks, event queues, mutexes and a timing-driven state machine.</p>
-        <p class="project-desc">Documented task design and testing for correct input, incorrect input, timeout and reset in Wokwi.</p>
-        <div class="tech-row"><span class="tech-pill">C++</span><span class="tech-pill">FreeRTOS</span><span class="tech-pill">ESP32</span><span class="tech-pill">Wokwi</span></div>
-        <div class="project-links"><a class="project-link" href="https://github.com/rafymehrab2000-sketch/RTOS-Course-2026/tree/main/Project" target="_blank" rel="noopener">Repository &amp; project ↗</a></div>
-      </article>
-      <article class="minor-card">
-        <div class="project-tag mono">Web application</div>
-        <h3 class="project-title display">Jätekalenteri</h3>
-        <p class="project-desc">A waste-collection calendar web app designed for residents of Finnish municipalities to find local collection schedules.</p>
-        <div class="tech-row"><span class="tech-pill">React</span><span class="tech-pill">Lovable</span></div>
-        <div class="project-links"><a class="project-link" href="https://jatekalenteri.lovable.app" target="_blank" rel="noopener">Visit site ↗</a></div>
-      </article>
-      <article class="minor-card">
-        <div class="project-tag mono">Coursework · Public code</div>
-        <h3 class="project-title display">Web and engineering foundations</h3>
-        <p class="project-desc">Supporting projects in web development, Python programming, digital signal processing and analog circuit simulation from my engineering studies.</p>
-        <div class="tech-row"><span class="tech-pill">JavaScript</span><span class="tech-pill">Python</span><span class="tech-pill">LTspice</span></div>
-        <div class="project-links"><a class="project-link" href="https://github.com/rafymehrab2000-sketch/browser-programming" target="_blank" rel="noopener">Browser programming ↗</a><a class="project-link" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">All public repositories ↗</a></div>
-      </article>
-    </div>
-    <p class="case-note">* HealthBand checks are from the documented 15 December 2026 test run; they are not clinical validation.</p>
-  </section>
 
-  <!-- SKILLS -->
-  <section id="skills" class="reveal">
-    <div class="section-head">
-      <span class="kicker">03 / Toolkit</span>
-      <h2 class="section-title display">What I actually reach for.</h2>
-      <p class="section-desc">Technologies used across my independent development and academic projects.</p>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-cell">
-        <div class="skill-cell-head">
-          <div class="skill-icon">FE</div>
-          <div class="skill-cell-title">Frontend</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">JavaScript</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span><span class="skill-tag">Vite</span>
-          <span class="skill-tag">PWA</span><span class="skill-tag">Socket.io</span>
-          <span class="skill-tag">Tailwind</span><span class="skill-tag">framer-motion</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cell-head">
-          <div class="skill-icon">BE</div>
-          <div class="skill-cell-title">Backend</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Node.js</span><span class="skill-tag">Express</span>
-          <span class="skill-tag">Prisma</span><span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">Prisma ORM</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cell-head">
-          <div class="skill-icon">MO</div>
-          <div class="skill-cell-title">Mobile</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Capacitor</span><span class="skill-tag">iOS</span>
-          <span class="skill-tag">Android</span><span class="skill-tag">Push (FCM)</span>
-          <span class="skill-tag">App Store</span><span class="skill-tag">TestFlight</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cell-head">
-          <div class="skill-icon">$</div>
-          <div class="skill-cell-title">Payments</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Stripe Connect</span><span class="skill-tag">Webhooks</span>
-          <span class="skill-tag">Payment integration</span>
-          <span class="skill-tag">Apple Pay</span><span class="skill-tag">Google Pay</span>
-          <span class="skill-tag">MobilePay</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cell-head">
-          <div class="skill-icon">QA</div>
-          <div class="skill-cell-title">Testing</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Playwright</span><span class="skill-tag">Artillery</span>
-          <span class="skill-tag">Jest</span>
-        </div>
-      </div>
-      <div class="skill-cell">
-        <div class="skill-cell-head">
-          <div class="skill-icon">OP</div>
-          <div class="skill-cell-title">DevOps &amp; other</div>
-        </div>
-        <div class="skill-tags">
-          <span class="skill-tag">Railway</span><span class="skill-tag">Vercel</span>
-          <span class="skill-tag">Cloudflare</span><span class="skill-tag">Sentry</span>
-          <span class="skill-tag">Codemagic</span><span class="skill-tag">Git/GitHub</span>
-          <span class="skill-tag">CI/CD</span>
-        </div>
-      </div>
-      <div class="skill-cell"><div class="skill-cell-head"><div class="skill-icon">IoT</div><div class="skill-cell-title">Embedded &amp; IoT</div></div><div class="skill-tags"><span class="skill-tag">C++</span><span class="skill-tag">ESP32-S3</span><span class="skill-tag">FreeRTOS</span><span class="skill-tag">MQTT</span><span class="skill-tag">Wokwi</span><span class="skill-tag">Python</span></div></div>
-      <div class="skill-cell"><div class="skill-cell-head"><div class="skill-icon">AI</div><div class="skill-cell-title">AI &amp; integration</div></div><div class="skill-tags"><span class="skill-tag">Gemini API</span><span class="skill-tag">Server-side integrations</span><span class="skill-tag">AI-assisted development</span></div></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="reveal">
-    <div class="contact-wrap">
-      <div class="contact-eta mono">// Open to engineering opportunities</div>
-      <h2 class="contact-title display">Got something worth <span class="accent-text">building?</span></h2>
-      <p class="contact-sub">I'm interested in junior development, software engineering traineeships, IoT and appropriate project opportunities. Based in Finland; let's discuss location, availability and project requirements.</p>
-      <div class="contact-ctas">
-        <a class="btn btn-primary" href="mailto:rafymehrab2000@gmail.com">Email me →</a>
-        <a class="btn btn-ghost" href="https://linkedin.com/in/rafy-mehrab-78045a29a" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
-      </div>
-
-      <div class="contact-links">
-        <div class="contact-link-item">
-          <a href="mailto:rafymehrab2000@gmail.com" id="emailCopy" class="clip-copy">✉ rafymehrab2000@gmail.com</a>
-        </div>
-        <div class="contact-link-item"><a href="https://linkedin.com/in/rafy-mehrab-78045a29a" target="_blank" rel="noopener">in LinkedIn ↗</a></div>
-        <div class="contact-link-item"><a href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">⌥ GitHub ↗</a></div>
-        <div class="contact-link-item"><a href="https://tuokaa.fi" target="_blank" rel="noopener">🛵 tuokaa.fi ↗</a></div>
+      <div class="more">
+        <span>Also on GitHub:</span>
+        <a href="https://jatekalenteri.lovable.app/" target="_blank" rel="noopener">Jätekalenteri</a>
+        <a href="https://github.com/rafymehrab2000-sketch/browser-programming" target="_blank" rel="noopener">browser-programming</a>
+        <a href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">all public repositories</a>
       </div>
     </div>
   </section>
 
+  <section id="stack">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmd">$ cat stack.txt</span>
+        <h2>From the board to the browser</h2>
+      </div>
+      <div class="layers">
+        <div class="layer"><h3>Device</h3><p class="where">Firmware and sensors</p><ul><li>C++</li><li>ESP32-S3</li><li>FreeRTOS</li><li>MQTT</li><li>Wokwi</li><li>Python</li></ul></div>
+        <div class="layer"><h3>Server</h3><p class="where">APIs, data and payments</p><ul><li>Node.js</li><li>Express</li><li>PostgreSQL</li><li>Prisma</li><li>REST APIs</li><li>Stripe Connect</li></ul></div>
+        <div class="layer"><h3>Client</h3><p class="where">Web and mobile apps</p><ul><li>React</li><li>Vite</li><li>Tailwind CSS</li><li>Capacitor</li><li>iOS and Android</li><li>Socket.IO</li></ul></div>
+        <div class="layer"><h3>Ship</h3><p class="where">Testing and delivery</p><ul><li>Playwright</li><li>Jest</li><li>Git and GitHub</li><li>CI/CD</li><li>Vercel</li><li>Railway</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="cmd">$ git log --reverse</span>
+        <h2>The path so far</h2>
+      </div>
+      <ol class="timeline">
+        <li><time datetime="2023">2023</time><div><strong>Started IoT Engineering at Savonia</strong><span>Bachelor of Engineering, taught in English</span></div></li>
+        <li><time datetime="2026-08">Aug 2026</time><div><strong>Founded Tuokaa</strong><span>Food delivery platform for Mikkeli, built from scratch</span></div></li>
+        <li><time datetime="2026-12">Dec 2026</time><div><strong>Shipped HealthBand and the FreeRTOS game</strong><span>MQTT, ESP32-S3 and documented testing</span></div></li>
+        <li class="next"><time datetime="2027-05">May 2027</time><div><strong>Available for a summer role</strong><span>Full-time May to August, anywhere in Finland</span></div></li>
+        <li class="next"><time datetime="2027-12">Dec 2027</time><div><strong>Expected graduation</strong><span>B.Eng. in Internet of Things</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <span class="cmd">$ ./contact.sh</span>
+      <h2>Need a developer who can test what they build?</h2>
+      <p>I'm looking for junior developer, software trainee and IoT roles in Finland, starting summer 2027. I speak English fluently and Finnish conversationally.</p>
+      <a class="mail" href="mailto:rafymehrab2000@gmail.com">rafymehrab2000@gmail.com</a>
+      <div class="row">
+        <a class="btn" href="https://linkedin.com/in/rafy-mehrab-78045a29a" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn" href="cv/Rafy_Mehrab_CV_Full_Stack.pdf" download>Full-stack CV</a>
+        <a class="btn" href="cv/Rafy_Mehrab_CV_IoT_Embedded.pdf" download>IoT CV</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
-  <div class="shell">© 2026 Rafy Md Mehrab Hasan · Built with plain HTML, CSS &amp; JS · Mikkeli, Finland</div>
+  <div class="wrap"><span>© 2026 Rafy Md Mehrab Hasan, Mikkeli</span><span>Hand-written HTML, CSS and JavaScript</span></div>
 </footer>
 
-<div id="toast">Copied to clipboard ✓</div>
-
 <script>
-// ---------- particle canvas ----------
-const canvas = document.getElementById('bgcanvas');
-const ctx = canvas.getContext('2d');
-let W, H, particles = [];
-const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function resize(){
-  W = canvas.width = window.innerWidth;
-  H = canvas.height = document.body.scrollHeight;
-}
-function initParticles(){
-  const count = Math.min(70, Math.floor((W*H)/28000));
-  particles = Array.from({length: count}, () => ({
-    x: Math.random()*W,
-    y: Math.random()*H,
-    r: Math.random()*1.4 + 0.4,
-    vx: (Math.random()-0.5)*0.15,
-    vy: (Math.random()-0.5)*0.15,
-    a: Math.random()*0.5 + 0.15,
-    hue: Math.random() > 0.7 ? '52,214,196' : '245,166,35'
-  }));
-}
-function tick(){
-  ctx.clearRect(0,0,W,H);
-  particles.forEach(p=>{
-    p.x += p.vx; p.y += p.vy;
-    if(p.x < 0) p.x = W; if(p.x > W) p.x = 0;
-    if(p.y < 0) p.y = H; if(p.y > H) p.y = 0;
-    ctx.beginPath();
-    ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-    ctx.fillStyle = `rgba(${p.hue},${p.a})`;
-    ctx.fill();
-  });
-  if(!REDUCE_MOTION) requestAnimationFrame(tick);
-}
-resize(); initParticles();
-if(!REDUCE_MOTION){ tick(); } else { tick(); }
-window.addEventListener('resize', ()=>{ resize(); initParticles(); });
-
-// ---------- role rotator (typing) ----------
-const roles = ['Full-Stack Developer','React & Node.js Developer','IoT Engineering Student','ESP32 & FreeRTOS Projects','Mobile Application Developer'];
-const roleEl = document.getElementById('roleText');
-let ri = 0, ci = 0, deleting = false;
-function typeLoop(){
-  const current = roles[ri];
-  if(!deleting){
-    ci++;
-    roleEl.textContent = current.slice(0, ci);
-    if(ci === current.length){ deleting = true; setTimeout(typeLoop, 1400); return; }
-  } else {
-    ci--;
-    roleEl.textContent = current.slice(0, ci);
-    if(ci === 0){ deleting = false; ri = (ri+1) % roles.length; }
+(function(){
+  var out=document.getElementById('out'), form=document.getElementById('cmdform'), input=document.getElementById('cmd');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var C={
+    help:['Commands: <span class="p">whoami</span>  <span class="p">status</span>  <span class="p">projects</span>  <span class="p">stack</span>  <span class="p">cv</span>  <span class="p">contact</span>  <span class="p">clear</span>'],
+    whoami:['Rafy Md Mehrab Hasan','IoT engineering student, Savonia University of Applied Sciences','Based in Mikkeli, Finland · graduating December 2027'],
+    status:['<span class="ok">● available</span> for junior and trainee roles','Summer 2027: full-time, May to August','Location: anywhere in Finland','Languages: English (fluent), Finnish (conversational), Bengali (native)'],
+    projects:['<span class="p">tuokaa/</span>          food delivery platform · web, iOS, Android, Node.js','<span class="p">healthband/</span>      ESP32-S3 → MQTT → dashboard → Gemini','<span class="p">freertos-simon/</span>  C++ game on 4 FreeRTOS tasks','<span class="dim">Scroll down, or run: open tuokaa</span>'],
+    stack:['device  C++ · ESP32-S3 · FreeRTOS · MQTT','server  Node.js · Express · PostgreSQL · Prisma · Stripe','client  React · Vite · Capacitor (iOS/Android) · Socket.IO','ship    Playwright · Jest · CI/CD · Vercel · Railway'],
+    cv:['<a href="cv/Rafy_Mehrab_CV_Full_Stack.pdf" download>full-stack.pdf</a>   web, backend and mobile roles','<a href="cv/Rafy_Mehrab_CV_IoT_Embedded.pdf" download>iot-embedded.pdf</a>  ESP32, firmware and IoT roles'],
+    contact:['email     <a href="mailto:rafymehrab2000@gmail.com">rafymehrab2000@gmail.com</a>','linkedin  <a href="https://linkedin.com/in/rafy-mehrab-78045a29a" target="_blank" rel="noopener">in/rafy-mehrab-78045a29a</a>','github    <a href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">rafymehrab2000-sketch</a>']
+  };
+  var OPEN={tuokaa:'https://tuokaa.fi/',healthband:'https://savonia-healthband.vercel.app/',github:'https://github.com/rafymehrab2000-sketch'};
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function add(html,cls){var p=document.createElement('p');p.className='line'+(cls?' '+cls:'');p.innerHTML=html;out.appendChild(p);out.scrollTop=out.scrollHeight}
+  function echo(cmd){add('<span class="p">$</span> '+esc(cmd))}
+  function run(raw){
+    var cmd=raw.trim().toLowerCase(); if(!cmd)return;
+    echo(raw.trim());
+    if(cmd==='clear'){out.innerHTML='';return}
+    var parts=cmd.split(/\s+/);
+    if(parts[0]==='open'){var u=OPEN[parts[1]];if(u){add('opening '+parts[1]+'…','dim');window.open(u,'_blank','noopener')}else add('open: try tuokaa, healthband or github','dim');return}
+    if(cmd==='ls'||cmd==='ls projects')cmd='projects';
+    if(cmd==='sudo hire rafy'){add('<span class="ok">permission granted.</span> <a href="mailto:rafymehrab2000@gmail.com">send the offer</a>');return}
+    var r=C[cmd]; if(r){r.forEach(function(l){add(l)});add('&nbsp;')}else{add('command not found: '+esc(parts[0])+'. Type <span class="p">help</span> to see the commands.','dim')}
   }
-  setTimeout(typeLoop, deleting ? 28 : 55);
-}
-if (REDUCE_MOTION) roleEl.textContent = "Software Developer & IoT Student"; else typeLoop();
+  form.addEventListener('submit',function(e){e.preventDefault();run(input.value);input.value=''});
+  document.querySelectorAll('.chips button').forEach(function(b){b.addEventListener('click',function(){run(b.dataset.cmd)})});
 
-// ---------- scroll reveal (progressive enhancement) ----------
-const revealEls = document.querySelectorAll('.reveal');
-if('IntersectionObserver' in window){
-  revealEls.forEach(el=>el.classList.add('pre'));
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.remove('pre'); e.target.classList.add('in'); }
-    });
-  }, { threshold: 0.12 });
-  revealEls.forEach(el=>io.observe(el));
-}
-
-// ---------- route progress + waypoints ----------
-const routeProgress = document.getElementById('routeProgress');
-const waypoints = document.querySelectorAll('.waypoint');
-const wpLabels = document.querySelectorAll('.waypoint-label');
-
-function positionWaypoints(){
-  const rail = document.getElementById('routeRail');
-  rail.style.height = document.body.scrollHeight + 'px';
-  waypoints.forEach(wp=>{
-    const id = wp.getAttribute('data-wp');
-    const target = document.getElementById(id);
-    if(!target) return;
-    const rect = target.getBoundingClientRect();
-    const top = rect.top + window.scrollY + 40;
-    wp.style.top = top + 'px';
-  });
-  wpLabels.forEach(label=>{
-    const id = label.getAttribute('data-wp-label');
-    const wp = document.querySelector('.waypoint[data-wp="'+id+'"]');
-    if(wp) label.style.top = wp.style.top;
-  });
-}
-
-function updateRoute(){
-  positionWaypoints();
-  const scrollTop = window.scrollY;
-  const docHeight = document.body.scrollHeight - window.innerHeight;
-  const pct = Math.min(100, Math.max(0, (scrollTop/docHeight)*100));
-  routeProgress.style.height = pct + '%';
-
-  waypoints.forEach(wp=>{
-    const r = wp.getBoundingClientRect();
-    const passed = r.top < window.innerHeight * 0.6;
-    wp.classList.toggle('active', passed);
-    const id = wp.getAttribute('data-wp');
-    const label = document.querySelector('.waypoint-label[data-wp-label="'+id+'"]');
-    if(label) label.classList.toggle('wp-label-active', passed);
-  });
-}
-
-
-
-// ---------- copy email ----------
-const emailCopy = document.getElementById('emailCopy');
-const toast = document.getElementById('toast');
-emailCopy.addEventListener('click', (e)=>{
-  e.preventDefault();
-  navigator.clipboard.writeText('rafymehrab2000@gmail.com').then(()=>{
-    toast.classList.add('show');
-    setTimeout(()=> toast.classList.remove('show'), 2000);
-  }).catch(()=>{ window.location.href = 'mailto:rafymehrab2000@gmail.com'; });
-});
-
-window.addEventListener('load', updateRoute);
-window.addEventListener('resize', updateRoute);
-window.addEventListener('scroll', updateRoute, { passive:true });
-if(document.fonts && document.fonts.ready){ document.fonts.ready.then(updateRoute); }
-updateRoute();
-
-// smooth in-page nav offset handled by scroll-behavior + nav height via CSS scroll-margin
-document.querySelectorAll('section[id]').forEach(s => s.style.scrollMarginTop = '90px');
+  // boot sequence: types whoami and status once, then hands over to the visitor
+  var boot=['whoami','status'];
+  if(reduce){boot.forEach(run);add('Type <span class="p">help</span> for more.','dim');return}
+  var i=0;
+  function typeCmd(){
+    if(i>=boot.length){add('Type <span class="p">help</span> for more.','dim');return}
+    var word=boot[i],k=0,p=document.createElement('p');p.className='line';out.appendChild(p);
+    (function tick(){p.innerHTML='<span class="p">$</span> '+word.slice(0,k);k++;
+      if(k<=word.length)setTimeout(tick,70);else{p.remove();run(word);i++;setTimeout(typeCmd,550)}})();
+  }
+  setTimeout(typeCmd,400);
+})();
 </script>
-
 </body>
 </html>
