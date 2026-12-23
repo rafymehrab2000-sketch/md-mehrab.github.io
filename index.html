@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rafy Md Mehrab Hasan — Full-Stack Developer</title>
-<meta property="og:title" content="Rafy Md Mehrab Hasan — Full-Stack Developer">
-<meta property="og:description" content="Founder of Tuokaa. React, Node.js, Stripe, iOS and Android apps. Based in Mikkeli, Finland.">
+<title>Rafy Md Mehrab Hasan — Software Developer &amp; IoT Engineering Student</title>
+<meta property="og:title" content="Rafy Md Mehrab Hasan — Software Developer &amp; IoT Engineering Student">
+<meta property="og:description" content="React, Node.js, PostgreSQL, mobile and IoT engineering projects. Explore selected work and technical evidence.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#090c16">
-<meta name="description" content="Full-stack developer &amp; founder of Tuokaa. React, Node.js, Stripe, iOS and Android apps, and production systems built to ship. Mikkeli, Finland.">
+<meta name="description" content="Software developer and IoT engineering student in Finland. Full-stack, mobile, ESP32, MQTT and automated testing projects.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -370,6 +370,18 @@
     opacity:0; pointer-events:none; transition:all .3s; z-index:100; display:flex; align-items:center; gap:8px;
   }
   #toast.show{ opacity:1; transform:translateX(-50%) translateY(0); }
+  .case-study{margin-top:20px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface);}
+  .case-study .project-title{margin:7px 0 12px;}
+  .case-flow{display:flex;align-items:stretch;gap:12px;margin:18px 0;}
+  .case-flow>div{flex:1;min-width:0;background:var(--bg-2);border:1px solid var(--line-strong);padding:14px;border-radius:10px;}
+  .case-flow>div strong{display:block;color:var(--text);font-size:13px;}
+  .case-flow small{display:block;color:var(--muted);font-size:12px;margin-top:5px;}
+  .case-flow>span{align-self:center;color:var(--cyan);}
+  .case-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;}
+  .case-columns h4{font-size:14px;color:var(--text);margin-bottom:5px;}
+  .case-columns ul{padding-left:17px;font-size:13px;color:var(--muted);line-height:1.75;}
+  .case-note{font-size:12px;color:var(--muted);margin:14px 0 0;}
+  @media(max-width:720px){.case-flow{flex-direction:column;}.case-flow>span{transform:rotate(90deg);}.case-columns{grid-template-columns:1fr;}.case-study{padding:18px;}}
 </style>
 </head>
 <body>
@@ -408,43 +420,26 @@
 
   <!-- HERO -->
   <section class="hero" id="hero">
-    <div class="eyebrow"><span class="pulse"></span> OPEN TO FULL-TIME, PART-TIME &amp; FREELANCE · MIKKELI, FINLAND</div>
+    <div class="eyebrow"><span class="pulse"></span> OPEN TO JUNIOR DEVELOPER, TRAINEE &amp; PROJECT OPPORTUNITIES · FINLAND</div>
     <h1 class="hero-title display">
-      <span class="line">I build systems that</span>
-      <span class="line"><span class="accent-text">ship, scale,</span> and get</span>
-      <span class="line">food to your door.</span>
+      <span class="line">I build practical</span>
+      <span class="line"><span class="accent-text">web, mobile</span> and</span>
+      <span class="line">connected systems.</span>
     </h1>
-    <div class="role-rotator">
-      <span id="roleText">Full-Stack Developer</span><span class="caret"></span>
-    </div>
-    <p class="hero-sub">
-      I'm Rafy — a full-stack developer who founded <b>Tuokaa</b>, a food-delivery
-      platform for Mikkeli, Finland — in testing now, opening to the public on <b>1 January 2027</b>.
-      I design, build, and ship real systems: a website plus iOS and Android apps, payments,
-      real-time tracking, and the unglamorous engineering that makes a product actually work.
-    </p>
+    <div class="role-rotator"><span id="roleText">Full-Stack Developer</span><span class="caret"></span></div>
+    <p class="hero-sub">I'm Rafy, a software developer and IoT engineering student at Savonia University of Applied Sciences.
+      I work with React, Node.js, PostgreSQL and connected devices. Explore an independent commerce platform,
+      an MQTT-connected dashboard prototype and an ESP32 FreeRTOS application.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#projects">View my work →</a>
-      <a class="btn btn-ghost" href="https://tuokaa.fi" target="_blank" rel="noopener">Visit Tuokaa ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">Explore GitHub ↗</a>
     </div>
 
     <div class="hero-stats">
-      <div>
-        <div class="stat-num display"><span>5</span></div>
-        <div class="stat-label">apps shipped</div>
-      </div>
-      <div>
-        <div class="stat-num display"><span>104</span></div>
-        <div class="stat-label">automated tests</div>
-      </div>
-      <div>
-        <div class="stat-num display"><span>0</span></div>
-        <div class="stat-label">critical vulns</div>
-      </div>
-      <div>
-        <div class="stat-num display"><span>87</span></div>
-        <div class="stat-label">lighthouse score</div>
-      </div>
+      <div><div class="stat-num display"><span>3</span></div><div class="stat-label">Tuokaa client platforms</div></div>
+      <div><div class="stat-num display"><span>82</span></div><div class="stat-label">HealthBand checks passed*</div></div>
+      <div><div class="stat-num display"><span>4</span></div><div class="stat-label">FreeRTOS tasks</div></div>
+      <div><div class="stat-num display"><span>2027</span></div><div class="stat-label">Expected graduation</div></div>
     </div>
   </section>
 
@@ -452,36 +447,19 @@
   <section id="about" class="reveal">
     <div class="section-head">
       <span class="kicker">01 / About</span>
-      <h2 class="section-title display">From an idea to a platform ready to launch.</h2>
+      <h2 class="section-title display">From product development to connected systems.</h2>
     </div>
     <div class="about-grid">
       <div class="about-text">
-        <p>
-          I'm currently studying <b>IoT Engineering</b> at Savonia University of Applied
-          Sciences in Mikkeli, Finland, graduating in 2027. Alongside my studies, I run
-          my own company as a sole trader.
-        </p>
-        <p>
-          I built <b>Tuokaa</b>, a real food delivery platform registered as a Finnish
-          business, with 8 Mikkeli restaurants on board and public launch set for
-          1 January 2027. I built every layer myself: five separate applications, iOS and
-          Android apps from one codebase, a Stripe Connect payment system with Apple Pay,
-          Google Pay and MobilePay, push notifications, real-time order tracking, and
-          full GDPR / Finnish VAT compliance — then audited and hardened it against
-          real security vulnerabilities.
-        </p>
-        <p>
-          I care about software that actually works in production, not just in a demo.
-          That means writing tests, thinking about edge cases, and being honest about
-          what's broken and fixing it — the same way I'd want a courier to actually
-          deliver the order, not just say they did.
-        </p>
+        <p>I'm studying <b>IoT Engineering</b> at Savonia University of Applied Sciences in Finland, with expected graduation in 2027.</p>
+        <p>My independent project, <b>Tuokaa</b>, has given me practical experience in multi-role applications, mobile development, APIs, database-backed workflows, payment integration and quality assurance. The platform is in pre-launch development and testing; its commercial implementation remains private.</p>
+        <p>My academic work explores software beyond the browser, including ESP32 simulation, MQTT, FreeRTOS and real-time monitoring. I use AI-assisted development alongside code review, testing and documentation, and I am interested in learning from experienced engineering teams.</p>
       </div>
       <div>
         <div class="fact-card">
           <div class="fact-k mono">Currently</div>
           <div class="fact-v display">Founder &amp; Full-Stack Dev, Tuokaa</div>
-          <div class="fact-sub">Production platform · tuokaa.fi</div>
+          <div class="fact-sub">Independent product · Pre-launch testing</div>
         </div>
         <div class="fact-card">
           <div class="fact-k mono">Studying</div>
@@ -504,14 +482,14 @@
   <section id="projects" class="reveal">
     <div class="section-head">
       <span class="kicker">02 / Selected work</span>
-      <h2 class="section-title display">Real products. Real bugs I fixed at 2am.</h2>
-      <p class="section-desc">Everything below is deployed and verifiable — not a tutorial clone.</p>
+      <h2 class="section-title display">Projects with technical evidence.</h2>
+      <p class="section-desc">Commercial product development and public academic projects. Each includes a relevant demo, case study or source repository.</p>
     </div>
 
     <div class="project-card project-featured">
       <div class="project-visual">
         <div>
-          <div class="project-tag mono">Featured · Launching 1 Jan 2027</div>
+          <div class="project-tag mono">Commercial project · Illustrative preview</div>
           <div class="mock-browser" style="margin-top:20px;">
             <div class="mock-topbar">
               <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
@@ -521,15 +499,15 @@
               <div class="mock-line" style="width:60%"></div>
               <div class="mock-line" style="width:85%"></div>
               <div class="mock-order-row">
-                <span>#TK-0313 · Rafy Restaurant</span>
+                <span>Sample order A</span>
                 <span class="status-chip">DELIVERED</span>
               </div>
               <div class="mock-order-row">
-                <span>#TK-0312 · Pizza Mikkeli</span>
+                <span>Sample order B</span>
                 <span class="status-chip" style="background:rgba(245,166,35,.12); color:var(--amber); border-color:rgba(245,166,35,.3);">EN ROUTE</span>
               </div>
               <div class="mock-order-row" style="border-bottom:none;">
-                <span>#TK-0311 · Burger Setri</span>
+                <span>Sample order C</span>
                 <span class="status-chip">DELIVERED</span>
               </div>
             </div>
@@ -542,19 +520,11 @@
       <div class="project-body">
         <div class="project-tag mono">Founder · Full-Stack</div>
         <div class="project-title display">Tuokaa — Food Delivery Platform</div>
-        <p class="project-desc">
-          A food-delivery marketplace connecting local Mikkeli restaurants,
-          riders, and customers. I designed and built the entire system — five separate
-          applications, a website plus iOS and Android apps, a Node.js API, Stripe Connect
-          payouts, Apple Pay, Google Pay and MobilePay, push notifications, real-time
-          tracking, and full compliance with Finnish VAT law and GDPR. Registered as a real
-          Finnish business (Y-tunnus 3521793-9). In testing with 8 restaurants; public
-          launch on 1 January 2027.
-        </p>
+        <p class="project-desc">An independent food-delivery marketplace connecting customers, restaurants and couriers. My development work spans React web and mobile applications, backend APIs, relational data, payment integration, real-time updates and release testing. The commercial implementation is private; this portfolio describes only high-level engineering experience.</p>
         <div class="project-metrics">
-          <div class="metric"><div class="metric-v display">5</div><div class="metric-l mono">Apps built</div></div>
-          <div class="metric"><div class="metric-v display">104</div><div class="metric-l mono">Tests passing</div></div>
-          <div class="metric"><div class="metric-v display">87/100</div><div class="metric-l mono">Lighthouse</div></div>
+          <div class="metric"><div class="metric-v display">Web</div><div class="metric-l mono">Client app</div></div>
+          <div class="metric"><div class="metric-v display">iOS</div><div class="metric-l mono">Client app</div></div>
+          <div class="metric"><div class="metric-v display">Android</div><div class="metric-l mono">Client app</div></div>
         </div>
         <div class="tech-row">
           <span class="tech-pill">React / Vite</span>
@@ -570,44 +540,59 @@
         </div>
         <div class="project-links">
           <a class="project-link" href="https://tuokaa.fi" target="_blank" rel="noopener">Visit live site ↗</a>
-          <a class="project-link" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">View code ↗</a>
+          <a class="project-link" href="#tuokaa-case-study">Engineering case study ↓</a>
         </div>
       </div>
     </div>
 
+    <section id="tuokaa-case-study" class="case-study" aria-labelledby="case-study-title">
+      <div class="project-tag mono">Tuokaa · Engineering case study</div>
+      <h3 id="case-study-title" class="project-title display">Building a multi-role commerce application</h3>
+      <p class="project-desc">The challenge was to connect customer, restaurant, courier and administration workflows across web and mobile experiences while keeping order information consistent.</p>
+      <div class="case-flow" aria-label="Conceptual application layers">
+        <div><strong>Customer &amp; partner apps</strong><small>Responsive interfaces and mobile experiences</small></div><span aria-hidden="true">→</span>
+        <div><strong>Application services</strong><small>API integration and workflow coordination</small></div><span aria-hidden="true">→</span>
+        <div><strong>Data &amp; integrations</strong><small>Relational data, payments and live updates</small></div>
+      </div>
+      <div class="case-columns">
+        <div><h4>My responsibilities</h4><ul><li>Web and mobile application development</li><li>Integration of backend and real-time features</li><li>Payment provider integration and release testing</li></ul></div>
+        <div><h4>Engineering focus</h4><ul><li>Consistent user experience across roles</li><li>Validating expected workflows and failure scenarios</li><li>Maintaining functionality during interface improvements</li></ul></div>
+      </div>
+      <p class="case-note">This is a conceptual overview, not an internal architecture or claim about production usage. Commercial code, implementation details and customer data are not shared.</p>
+    </section>
     <div class="minor-projects">
-      <div class="minor-card">
-        <div class="project-tag mono">Solo project</div>
-        <div class="project-title display">Jätekalenteri</div>
-        <p class="project-desc">
-          A waste-collection calendar web app for Finnish municipalities — residents
-          look up their local collection schedule by area and waste type.
-        </p>
-        <div class="tech-row">
-          <span class="tech-pill">React</span>
-          <span class="tech-pill">Lovable</span>
-        </div>
-        <div class="project-links">
-          <a class="project-link" href="https://jatekalenteri.lovable.app" target="_blank" rel="noopener">Visit site ↗</a>
-        </div>
-      </div>
-      <div class="minor-card">
-        <div class="project-tag mono">Ongoing</div>
-        <div class="project-title display">School &amp; open-source</div>
-        <p class="project-desc">
-          IoT, web, and systems projects from my engineering studies at Savonia —
-          full commit history public on GitHub.
-        </p>
-        <div class="tech-row">
-          <span class="tech-pill">IoT</span>
-          <span class="tech-pill">JavaScript</span>
-          <span class="tech-pill">Python</span>
-        </div>
-        <div class="project-links">
-          <a class="project-link" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">Browse GitHub ↗</a>
-        </div>
-      </div>
+      <article class="minor-card">
+        <div class="project-tag mono">Academic project · IoT + AI</div>
+        <h3 class="project-title display">Savonia AI HealthBand</h3>
+        <p class="project-desc">A connected-monitoring prototype using simulated ESP32-S3 sensor data, MQTT, a web dashboard and a server-side Gemini integration. The repository includes architecture, deployment and reproducible test documentation.</p>
+        <p class="project-desc"><strong>82 documented checks passed:</strong> 15 unit/security and 67 browser checks on 15 Dec 2026. Synthetic data only; not a medical device.</p>
+        <div class="tech-row"><span class="tech-pill">ESP32</span><span class="tech-pill">MQTT</span><span class="tech-pill">JavaScript</span><span class="tech-pill">Gemini API</span><span class="tech-pill">Playwright</span></div>
+        <div class="project-links"><a class="project-link" href="https://savonia-healthband.vercel.app/" target="_blank" rel="noopener">Live prototype ↗</a><a class="project-link" href="https://github.com/rafymehrab2000-sketch/savonia-healthband" target="_blank" rel="noopener">Source &amp; documentation ↗</a></div>
+      </article>
+      <article class="minor-card">
+        <div class="project-tag mono">Academic project · Embedded software</div>
+        <h3 class="project-title display">ESP32 FreeRTOS Memory Game</h3>
+        <p class="project-desc">A C++ memory game implemented on a simulated ESP32-S3 with four FreeRTOS tasks, event queues, mutexes and a timing-driven state machine.</p>
+        <p class="project-desc">Documented task design and testing for correct input, incorrect input, timeout and reset in Wokwi.</p>
+        <div class="tech-row"><span class="tech-pill">C++</span><span class="tech-pill">FreeRTOS</span><span class="tech-pill">ESP32</span><span class="tech-pill">Wokwi</span></div>
+        <div class="project-links"><a class="project-link" href="https://github.com/rafymehrab2000-sketch/RTOS-Course-2026/tree/main/Project" target="_blank" rel="noopener">Repository &amp; project ↗</a></div>
+      </article>
+      <article class="minor-card">
+        <div class="project-tag mono">Web application</div>
+        <h3 class="project-title display">Jätekalenteri</h3>
+        <p class="project-desc">A waste-collection calendar web app designed for residents of Finnish municipalities to find local collection schedules.</p>
+        <div class="tech-row"><span class="tech-pill">React</span><span class="tech-pill">Lovable</span></div>
+        <div class="project-links"><a class="project-link" href="https://jatekalenteri.lovable.app" target="_blank" rel="noopener">Visit site ↗</a></div>
+      </article>
+      <article class="minor-card">
+        <div class="project-tag mono">Coursework · Public code</div>
+        <h3 class="project-title display">Web and engineering foundations</h3>
+        <p class="project-desc">Supporting projects in web development, Python programming, digital signal processing and analog circuit simulation from my engineering studies.</p>
+        <div class="tech-row"><span class="tech-pill">JavaScript</span><span class="tech-pill">Python</span><span class="tech-pill">LTspice</span></div>
+        <div class="project-links"><a class="project-link" href="https://github.com/rafymehrab2000-sketch/browser-programming" target="_blank" rel="noopener">Browser programming ↗</a><a class="project-link" href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">All public repositories ↗</a></div>
+      </article>
     </div>
+    <p class="case-note">* HealthBand checks are from the documented 15 December 2026 test run; they are not clinical validation.</p>
   </section>
 
   <!-- SKILLS -->
@@ -615,7 +600,7 @@
     <div class="section-head">
       <span class="kicker">03 / Toolkit</span>
       <h2 class="section-title display">What I actually reach for.</h2>
-      <p class="section-desc">Not a keyword wall — this is the exact stack Tuokaa runs on today.</p>
+      <p class="section-desc">Technologies used across my independent development and academic projects.</p>
     </div>
     <div class="skills-grid">
       <div class="skill-cell">
@@ -624,7 +609,7 @@
           <div class="skill-cell-title">Frontend</div>
         </div>
         <div class="skill-tags">
-          <span class="skill-tag">React</span><span class="skill-tag">Vite</span>
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">HTML/CSS</span><span class="skill-tag">React</span><span class="skill-tag">Vite</span>
           <span class="skill-tag">PWA</span><span class="skill-tag">Socket.io</span>
           <span class="skill-tag">Tailwind</span><span class="skill-tag">framer-motion</span>
         </div>
@@ -637,8 +622,8 @@
         <div class="skill-tags">
           <span class="skill-tag">Node.js</span><span class="skill-tag">Express</span>
           <span class="skill-tag">Prisma</span><span class="skill-tag">REST APIs</span>
-          <span class="skill-tag">JWT</span><span class="skill-tag">PostgreSQL</span>
-          <span class="skill-tag">Neon</span>
+          <span class="skill-tag">SQL</span><span class="skill-tag">PostgreSQL</span>
+          <span class="skill-tag">Prisma ORM</span>
         </div>
       </div>
       <div class="skill-cell">
@@ -659,7 +644,7 @@
         </div>
         <div class="skill-tags">
           <span class="skill-tag">Stripe Connect</span><span class="skill-tag">Webhooks</span>
-          <span class="skill-tag">Reconciliation</span>
+          <span class="skill-tag">Payment integration</span>
           <span class="skill-tag">Apple Pay</span><span class="skill-tag">Google Pay</span>
           <span class="skill-tag">MobilePay</span>
         </div>
@@ -682,22 +667,21 @@
         <div class="skill-tags">
           <span class="skill-tag">Railway</span><span class="skill-tag">Vercel</span>
           <span class="skill-tag">Cloudflare</span><span class="skill-tag">Sentry</span>
-          <span class="skill-tag">Codemagic</span><span class="skill-tag">GDPR</span>
-          <span class="skill-tag">Finnish VAT</span>
+          <span class="skill-tag">Codemagic</span><span class="skill-tag">Git/GitHub</span>
+          <span class="skill-tag">CI/CD</span>
         </div>
       </div>
+      <div class="skill-cell"><div class="skill-cell-head"><div class="skill-icon">IoT</div><div class="skill-cell-title">Embedded &amp; IoT</div></div><div class="skill-tags"><span class="skill-tag">C++</span><span class="skill-tag">ESP32-S3</span><span class="skill-tag">FreeRTOS</span><span class="skill-tag">MQTT</span><span class="skill-tag">Wokwi</span><span class="skill-tag">Python</span></div></div>
+      <div class="skill-cell"><div class="skill-cell-head"><div class="skill-icon">AI</div><div class="skill-cell-title">AI &amp; integration</div></div><div class="skill-tags"><span class="skill-tag">Gemini API</span><span class="skill-tag">Server-side integrations</span><span class="skill-tag">AI-assisted development</span></div></div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact" class="reveal">
     <div class="contact-wrap">
-      <div class="contact-eta mono">// ETA: as soon as you'd like</div>
+      <div class="contact-eta mono">// Open to engineering opportunities</div>
       <h2 class="contact-title display">Got something worth <span class="accent-text">building?</span></h2>
-      <p class="contact-sub">
-        I'm open to full-time, part-time and freelance roles — remote or around Mikkeli — and interesting problems.
-        Based in Mikkeli, Finland — happy to work across any European time zone.
-      </p>
+      <p class="contact-sub">I'm interested in junior development, software engineering traineeships, IoT and appropriate project opportunities. Based in Finland; let's discuss location, availability and project requirements.</p>
       <div class="contact-ctas">
         <a class="btn btn-primary" href="mailto:rafymehrab2000@gmail.com">Email me →</a>
         <a class="btn btn-ghost" href="https://linkedin.com/in/rafy-mehrab-78045a29a" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
@@ -707,7 +691,6 @@
         <div class="contact-link-item">
           <a href="mailto:rafymehrab2000@gmail.com" id="emailCopy" class="clip-copy">✉ rafymehrab2000@gmail.com</a>
         </div>
-        <div class="contact-link-item"><a href="tel:+358449721048">☎ +358 44 972 1048</a></div>
         <div class="contact-link-item"><a href="https://linkedin.com/in/rafy-mehrab-78045a29a" target="_blank" rel="noopener">in LinkedIn ↗</a></div>
         <div class="contact-link-item"><a href="https://github.com/rafymehrab2000-sketch" target="_blank" rel="noopener">⌥ GitHub ↗</a></div>
         <div class="contact-link-item"><a href="https://tuokaa.fi" target="_blank" rel="noopener">🛵 tuokaa.fi ↗</a></div>
@@ -764,14 +747,7 @@ if(!REDUCE_MOTION){ tick(); } else { tick(); }
 window.addEventListener('resize', ()=>{ resize(); initParticles(); });
 
 // ---------- role rotator (typing) ----------
-const roles = [
-  'Full-Stack Developer',
-  'Founder of Tuokaa',
-  'React & Node.js Engineer',
-  'iOS & Android App Builder',
-  'Stripe Connect Integrator',
-  'Systems that ship.'
-];
+const roles = ['Full-Stack Developer','React & Node.js Developer','IoT Engineering Student','ESP32 & FreeRTOS Projects','Mobile Application Developer'];
 const roleEl = document.getElementById('roleText');
 let ri = 0, ci = 0, deleting = false;
 function typeLoop(){
@@ -787,7 +763,7 @@ function typeLoop(){
   }
   setTimeout(typeLoop, deleting ? 28 : 55);
 }
-typeLoop();
+if (REDUCE_MOTION) roleEl.textContent = "Software Developer & IoT Student"; else typeLoop();
 
 // ---------- scroll reveal (progressive enhancement) ----------
 const revealEls = document.querySelectorAll('.reveal');
