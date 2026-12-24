@@ -88,10 +88,26 @@ h3{font-size:clamp(1.5rem,2.3vw,2rem);font-weight:750}
 .proj{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,80px);align-items:start;padding-top:clamp(48px,6vw,80px)}
 .proj+.proj{margin-top:clamp(56px,8vw,104px);border-top:1px solid var(--rule)}
 .shots{display:grid;grid-template-columns:repeat(12,1fr)}
-.shots img,.shot{border-radius:8px}
+.zoom{display:block;width:100%;padding:0;border:0;background:none;border-radius:8px;cursor:zoom-in;transition:transform .22s cubic-bezier(.2,.8,.3,1),box-shadow .22s}
+.zoom img{width:100%;border-radius:inherit}
+@media (hover:hover){.zoom:hover{transform:translateY(-6px) scale(1.025);box-shadow:0 22px 44px -18px rgba(8,63,50,.55);z-index:3}}
+.zoom.away{opacity:0}
+.orig{margin-top:34px;max-width:400px}
+.view{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:none;color:var(--silk);overflow:hidden}
+.view::backdrop{background:var(--mask-deep);opacity:var(--bd,0);transition:opacity .26s}
+.view.on::backdrop{--bd:.94}
+.stage{position:absolute;inset:0;padding:64px 72px 92px;display:grid;place-items:center;cursor:zoom-out}
+.stage img{max-width:none;width:var(--w);border-radius:8px;touch-action:pan-y}
+.vbar{position:absolute;inset:auto 0 0;display:flex;align-items:center;justify-content:center;gap:18px;min-height:80px;padding:8px 20px 16px}
+.vbar p{margin:0;text-align:center;min-width:min(46ch,50vw)}
+.vb{flex:none;width:48px;height:48px;display:grid;place-items:center;border:1.5px solid rgba(245,250,247,.6);border-radius:50%;background:none;color:inherit;cursor:pointer}
+.vb:hover{background:rgba(255,255,255,.14)} .vb svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vx{position:absolute;right:16px;top:12px}
+.vbar,.vx{opacity:0;transition:opacity .2s} .view.on .vbar,.view.on .vx{opacity:1}
 .shots .a{grid-column:1/11;grid-row:1}
+.shots .c{grid-column:1/6;grid-row:2;margin-top:14px;align-self:start}
 
-.shots .b{grid-column:6/13;grid-row:2;margin-top:-13%;outline:6px solid var(--paper)}
+.shots .b{grid-column:6/13;grid-row:2;margin:-13% 0 0 14px;width:auto;outline:6px solid var(--paper)}
 figcaption{color:var(--soft);font-size:.95rem;line-height:1.5;margin-top:14px;max-width:60ch}
 figure{margin:0}
 .sides{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(20px,3vw,44px);margin:0}
@@ -146,12 +162,13 @@ figure{margin:0}
   .path li{grid-template-columns:1fr} 
   .route{grid-template-columns:1fr;gap:18px} .route::before{left:6px;right:auto;width:3px;top:8px;bottom:36px;height:auto}
   .route li{padding:0 0 0 32px} .route li::before{top:4px}
+  .stage{padding:64px 12px 110px} .vbar{gap:12px} .vbar p{flex:1;min-width:0;font-size:.98rem;line-height:1.35}
   .t.dim{display:none}
   .btns .btn{flex:1 1 100%;justify-content:center}
   .tbl .opt{display:none}
 }
 @media (max-width:380px){.sides{grid-template-columns:1fr}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,.view::backdrop{transition:none!important}}
 </style>
 </head>
 <body>
@@ -207,8 +224,9 @@ figure{margin:0}
       </div>
       <figure>
         <div class="shots">
-          <img class="a" src="assets/tuokaa-home-2.webp" width="738" height="690" alt="Tuokaa home screen with a dish search and restaurants near the customer">
-          <img class="b" src="assets/tuokaa-browse-2.webp" width="618" height="360" loading="lazy" alt="Tuokaa food categories below a banner for the ordering assistant">
+          <button class="zoom a" type="button" data-cap="Tuokaa: the home screen" aria-label="Enlarge: Tuokaa home screen with a dish search and restaurants near the customer"><img src="assets/tuokaa-home-2.webp" width="738" height="690" alt="Tuokaa home screen with a dish search and restaurants near the customer"></button>
+          <button class="zoom c" type="button" data-cap="Tuokaa: a restaurant menu" aria-label="Enlarge: A dish on a restaurant menu in Tuokaa"><img src="assets/tuokaa-menu-2.webp" width="718" height="436" loading="lazy" alt="A dish on a restaurant menu in Tuokaa"></button>
+          <button class="zoom b" type="button" data-cap="Tuokaa: categories and the ordering assistant" aria-label="Enlarge: Tuokaa food categories below a banner for the ordering assistant"><img src="assets/tuokaa-browse-2.webp" width="618" height="360" loading="lazy" alt="Tuokaa food categories below a banner for the ordering assistant"></button>
         </div>
         <figcaption>The customer site. The source code is private because Tuokaa is a commercial product.</figcaption>
       </figure>
@@ -230,7 +248,7 @@ figure{margin:0}
         <div class="links"><a href="https://savonia-healthband.vercel.app/">Open the prototype</a><a href="https://github.com/rafymehrab2000-sketch/savonia-healthband">Read the source</a></div>
       </div>
       <figure>
-        <img class="shot" src="assets/healthband-2.webp" width="936" height="585" loading="lazy" alt="HealthBand dashboard with an illustrated human figure and a switch for the AI mode">
+        <button class="zoom " type="button" data-cap="Savonia AI HealthBand: the dashboard" aria-label="Enlarge: HealthBand dashboard with an illustrated human figure and a switch for the AI mode"><img src="assets/healthband-2.webp" width="936" height="585" loading="lazy" alt="HealthBand dashboard with an illustrated human figure and a switch for the AI mode"></button>
         <ol class="route">
           <li><b>ESP32-S3</b><span>Simulated sensors</span></li><li><b>MQTT</b><span>Carries the readings</span></li><li><b>Dashboard</b><span>Shows them live</span></li><li><b>Gemini</b><span>Explains them</span></li>
         </ol>
@@ -249,6 +267,7 @@ figure{margin:0}
         <p>On the board, FreeRTOS splits the work into four tasks. Reading the buttons gets the highest priority, so a press is never missed while the screen is busy. Two queues pass messages between tasks, and two mutexes protect the screen and the score.</p>
         <p>I tested correct answers, wrong answers, timeouts and restarts in the Wokwi simulator.</p>
         <div class="links"><a href="#pcb">Play it</a><a href="https://github.com/rafymehrab2000-sketch/RTOS-Course-2026/tree/main/Project">Read the code and design notes</a></div>
+        <figure class="orig"><button class="zoom " type="button" data-cap="The original C++ game running in the Wokwi simulator" aria-label="Enlarge: The original game running on an ESP32-S3 in the Wokwi simulator"><img src="assets/wokwi.webp" width="480" height="360" loading="lazy" alt="The original game running on an ESP32-S3 in the Wokwi simulator"></button><figcaption>The original, running in Wokwi.</figcaption></figure>
       </div>
       <div>
         <div class="log"><h4 id="logT">Serial log from my test in Wokwi</h4><pre id="log" tabindex="0" aria-labelledby="logT">LCD found at 0x27
@@ -317,6 +336,12 @@ All 4 tasks started
   </div>
 </section>
 <footer class="end" style="padding:0"><div class="wrap foot"><span>Rafy Md Mehrab Hasan, 2026</span><a href="#pcb">Play the game again</a></div></footer>
+
+<dialog class="view" id="view" aria-label="Image viewer">
+  <div class="stage" id="stage"><img id="vimg" alt=""></div>
+  <button class="vb vx" id="vclose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="vbar"><button class="vb" id="vprev" type="button" aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p id="vcap" aria-live="polite"></p><button class="vb" id="vnext" type="button" aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</dialog>
 
 <script>
 (function(){
@@ -395,6 +420,42 @@ $('start').addEventListener('click',play);
 keys.forEach(function(k,i){k.addEventListener('click',function(){if(waiting)waiting(i)})});
 board.addEventListener('keydown',function(e){var n='1234'.indexOf(e.key);if(n>-1&&e.key){e.preventDefault();var k=keys[n];k.classList.add('down');setTimeout(function(){k.classList.remove('down')},120);k.click()}});
 draw();
+})();
+</script>
+<script>
+/* image viewer: the picture grows out of the page and goes back to its place */
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)},v=$('view'),im=$('vimg'),cap=$('vcap');
+var zs=[].slice.call(document.querySelectorAll('.zoom')),cur=0,busy=false;
+var calm=matchMedia('(prefers-reduced-motion: reduce)');
+if(!v.showModal)return;
+function put(i){cur=(i+zs.length)%zs.length;var s=zs[cur].querySelector('img');im.src=s.currentSrc||s.src;im.alt=s.alt;im.style.aspectRatio=s.getAttribute('width')+'/'+s.getAttribute('height');
+  fit();cap.textContent=zs[cur].dataset.cap;zs.forEach(function(z,k){z.classList.toggle('away',v.open&&k===cur)})}
+function fit(){var s=zs[cur].querySelector('img'),w=+s.getAttribute('width'),h=+s.getAttribute('height'),c=getComputedStyle($('stage'));
+  var W=innerWidth-parseFloat(c.paddingLeft)*2,H=innerHeight-parseFloat(c.paddingTop)-parseFloat(c.paddingBottom);
+  im.style.setProperty('--w',Math.floor(Math.min(w*1.45,W,H*w/h))+'px')}
+addEventListener('resize',function(){if(v.open)fit()});
+function from(){var a=zs[cur].getBoundingClientRect(),b=im.getBoundingClientRect();
+  return 'translate('+(a.left+a.width/2-b.left-b.width/2)+'px,'+(a.top+a.height/2-b.top-b.height/2)+'px) scale('+a.width/b.width+')'}
+function fly(back){if(calm.matches||!im.animate)return Promise.resolve();
+  var f=[{transform:from()},{transform:'none'}];if(back)f.reverse();
+  return im.animate(f,{duration:back?230:320,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'}).finished.then(function(a){if(!back)a.cancel()})}
+function open(i){put(i);v.showModal();put(i);document.documentElement.style.overflow='hidden';requestAnimationFrame(function(){v.classList.add('on')});fly(false)}
+function close(){if(busy||!v.open)return;busy=true;v.classList.remove('on');var z=zs[cur],r=z.getBoundingClientRect();
+  if(r.bottom<0||r.top>innerHeight)z.scrollIntoView({block:'center',behavior:'instant'});
+  fly(true).then(function(){v.close()})}
+v.addEventListener('close',function(){busy=false;im.getAnimations&&im.getAnimations().forEach(function(a){a.cancel()});v.classList.remove('on');document.documentElement.style.overflow='';zs.forEach(function(z){z.classList.remove('away')});zs[cur].focus({preventScroll:true})});
+v.addEventListener('cancel',function(e){e.preventDefault();close()});
+function go(d){if(busy)return;put(cur+d);if(!calm.matches&&im.animate)im.animate([{opacity:0,transform:'translateX('+d*36+'px)'},{opacity:1,transform:'none'}],{duration:200,easing:'ease-out'})}
+zs.forEach(function(z,i){z.addEventListener('click',function(){open(i)})});
+$('vprev').onclick=function(){go(-1)};$('vnext').onclick=function(){go(1)};$('vclose').onclick=close;
+var sx=null,moved=false;
+$('stage').addEventListener('pointerdown',function(e){sx=e.clientX;moved=false});
+$('stage').addEventListener('pointerup',function(e){if(sx===null)return;var d=e.clientX-sx;sx=null;if(Math.abs(d)>45){moved=true;go(d<0?1:-1)}});
+$('stage').addEventListener('click',function(){if(!moved)close();moved=false});
+im.draggable=false;
+v.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
 })();
 </script>
 </body>
