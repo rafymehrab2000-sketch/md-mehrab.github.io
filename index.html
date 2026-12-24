@@ -119,6 +119,14 @@ figure{margin:0}
 .route li::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:var(--paper);border:4px solid var(--gold)}
 .route b{display:block} .route span{color:var(--soft);font-size:.95rem}
 
+.zoom.line img{outline:1px solid var(--rule);outline-offset:-1px}
+.apps{margin-top:clamp(56px,8vw,104px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
+.apps ul{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(28px,4.5vw,80px)}
+.apps li{display:grid;grid-template-columns:72px 1fr;gap:4px 20px;align-items:start;align-content:start;grid-template-rows:auto 1fr;padding:22px 0;border-top:1px solid var(--rule)}
+.apps li img{grid-row:1/3;width:72px;height:72px;border-radius:16px;outline:1px solid rgba(16,35,28,.1);outline-offset:-1px}
+.apps strong{display:block;font-size:1.18rem;font-weight:700;line-height:1.3}
+.apps span,.apps em{color:var(--soft);font-style:normal;line-height:1.45}
+.apps a{font-weight:600}
 .game{background:var(--tint)}
 .game .proj{padding-top:0}
 .log{background:var(--mask-deep);color:#d9ebe3;border-radius:8px;padding:20px 22px 22px}
@@ -150,6 +158,7 @@ figure{margin:0}
   .hero{padding-top:12px;gap:36px}
   .lede,.open{max-width:46ch}
   .sides{grid-template-columns:1fr 1fr}
+  .apps ul{grid-template-columns:1fr}
   .skills thead{display:none}
   .skills,.skills tbody,.skills tr,.skills th,.skills td{display:block;width:auto!important}
   .skills tr{border-top:1px solid var(--rule);padding:18px 0}
@@ -218,9 +227,9 @@ figure{margin:0}
         <h3>Tuokaa</h3>
         <p class="when">Founder and full-stack developer, August 2026 to present</p>
         <p>A food delivery service for Mikkeli. Customers order, restaurants cook, couriers deliver, and everyone sees the same order change in real time.</p>
-        <p>I build all of it: the apps, the tools behind them and the server they share. It is in pre-launch testing with eight restaurants.</p>
-        <p>The clients are React, packaged for phones with Capacitor and tested through TestFlight. The server is Node.js and Express on PostgreSQL, with Stripe Connect for payments and Socket.IO for live updates. Playwright and Jest run the automated tests.</p>
-        <div class="links"><a href="https://tuokaa.fi/">Visit tuokaa.fi</a></div>
+        <p>I build all of it: the apps, the tools behind them and the server they share. The service is in pre-launch testing with eight restaurants.</p>
+        <p>The clients are React, packaged for phones with Capacitor. The server is Node.js and Express on PostgreSQL, with Stripe Connect for payments and Socket.IO for live updates. Playwright and Jest run the automated tests.</p>
+        <div class="links"><a href="https://tuokaa.fi/">Visit tuokaa.fi</a><a href="https://apps.apple.com/fi/app/tuokaa/id6825210179">Tuokaa on the App Store</a></div>
       </div>
       <figure>
         <div class="shots">
@@ -254,6 +263,28 @@ figure{margin:0}
         </ol>
       </figure>
     </article>
+
+    <article class="proj" id="jatekalenteri">
+      <div>
+        <h3>Jätekalenteri</h3>
+        <p class="when">Waste collection calendar for Finland, 2026</p>
+        <p>Type a postal code or municipality and it takes you to the official collection schedule for your area. It lists 33 waste companies and 279 municipalities.</p>
+        <p>There is a sorting guide for finding the right bin, and an account lets you add collection days to your phone calendar. It works in Finnish, English and Swedish.</p>
+        <p>Built with Lovable on React, TypeScript, Tailwind CSS and Supabase.</p>
+        <div class="links"><a href="https://jatekalenteri.lovable.app/">Open Jätekalenteri</a></div>
+      </div>
+      <figure><button class="zoom line" type="button" data-cap="Jätekalenteri: find your collection schedule" aria-label="Enlarge: Jätekalenteri front page in Finnish"><img src="assets/jatekalenteri.webp" width="1200" height="750" loading="lazy" alt="Jätekalenteri front page in Finnish, with a search box for a postal code or municipality"></button></figure>
+    </article>
+
+    <div class="apps" id="iphone-apps">
+      <h3>iPhone apps</h3>
+      <ul>
+        <li><img src="assets/icon-tuokaa.webp" width="192" height="192" alt=""><div><strong>Tuokaa</strong><span>Food delivery for customers in Mikkeli</span></div><a href="https://apps.apple.com/fi/app/tuokaa/id6825210179">View on the App Store</a></li>
+        <li><img src="assets/icon-rider.webp" width="192" height="192" loading="lazy" alt=""><div><strong>Tuokaa Rider</strong><span>For couriers picking up and delivering orders</span></div><em>Not released yet</em></li>
+        <li><img src="assets/icon-restaurant.webp" width="192" height="192" loading="lazy" alt=""><div><strong>Tuokaa Restaurant</strong><span>For restaurants handling incoming orders</span></div><em>Not released yet</em></li>
+        <li><img src="assets/icon-arstrike.webp" width="192" height="192" loading="lazy" alt=""><div><strong>AR Strike</strong><span>Laser tag through the camera for 2 to 10 players, written in Swift</span></div><em>Not released yet</em></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -302,7 +333,7 @@ All 4 tasks started
       <tbody>
         <tr><th scope="row">Boards</th><td>C++, ESP32-S3, FreeRTOS, MQTT, Wokwi</td><td>Memory game and HealthBand</td></tr>
         <tr><th scope="row">Servers</th><td>Node.js, Express, REST APIs, PostgreSQL, Prisma, Socket.IO, Stripe Connect</td><td>Tuokaa</td></tr>
-        <tr><th scope="row">Apps</th><td>JavaScript, React, Vite, Tailwind CSS, Capacitor for iOS and Android</td><td>Tuokaa</td></tr>
+        <tr><th scope="row">Apps</th><td>JavaScript, TypeScript, React, Vite, Tailwind CSS, Supabase, Capacitor for iOS and Android</td><td>Tuokaa and Jätekalenteri</td></tr>
         <tr><th scope="row">Testing and release</th><td>Playwright, Jest, Git, GitHub, CI/CD, Vercel, Railway</td><td>Tuokaa and HealthBand</td></tr>
         <tr><th scope="row">Coursework</th><td>Python, Linux, LTspice, SQL</td><td>B.Eng. studies at Savonia</td></tr>
       </tbody>
