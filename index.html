@@ -119,6 +119,8 @@ figure{margin:0}
 .route li::before{content:"";position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:var(--paper);border:4px solid var(--gold)}
 .route b{display:block} .route span{color:var(--soft);font-size:.95rem}
 
+.jump{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;margin:22px 0 0;padding:0;font-weight:600}
+.jump a{display:inline-block;padding:6px 0}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .zoom.line img{outline:1px solid var(--rule);outline-offset:-1px}
 .apps{margin-top:clamp(56px,8vw,104px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--rule)}
@@ -147,6 +149,7 @@ figure{margin:0}
 .path li{display:grid;grid-template-columns:17% 1fr;gap:0 24px;padding:20px 0;border-top:1px solid var(--rule)}
 .path li>span{color:var(--soft)} .path strong{font-size:1.18rem;font-weight:700} .path p{margin:.2em 0 0;color:var(--soft)}
 #background{padding-top:0}
+.proj[id],.apps[id]{scroll-margin-top:-24px}
 
 .end{background:var(--mask);color:var(--silk)}
 .end h2{max-width:17ch}
@@ -222,6 +225,9 @@ figure{margin:0}
 <section id="work">
   <div class="wrap">
     <h2>Projects</h2>
+    <ul class="jump" aria-label="Jump to a project">
+      <li><a href="#tuokaa-case-study">Tuokaa</a></li><li><a href="#healthband">HealthBand</a></li><li><a href="#jatekalenteri">Jätekalenteri</a></li><li><a href="#motion-detector">Motion detector</a></li><li><a href="#iphone-apps">iPhone apps</a></li><li><a href="#freertos">Memory game</a></li>
+    </ul>
 
     <article class="proj" id="tuokaa-case-study">
       <div>
@@ -252,13 +258,17 @@ figure{margin:0}
       <div>
         <h3>Savonia AI HealthBand</h3>
         <p class="when">Academic IoT prototype, 2026</p>
-        <p>A prototype for monitoring a wearable. Simulated ESP32&#8209;S3 sensor data travels to a web dashboard, where Gemini explains the readings in plain language.</p>
+        <p>A prototype for monitoring a wearable. Simulated ESP32&#8209;S3 sensor data travels to a web dashboard, where an AI Health Doctor page uses Gemini to explain the readings in plain language.</p>
         <p>I documented the architecture, deployment and tests: 15 unit and security checks and 67 browser checks passed on 15 December 2026.</p>
         <p>It uses synthetic data and is not a medical device.</p>
-        <div class="links"><a href="https://savonia-healthband.vercel.app/">Open the prototype</a><a href="https://github.com/rafymehrab2000-sketch/savonia-healthband">Read the source</a></div>
+        <div class="links"><a href="https://savonia-healthband.vercel.app/">Open the prototype</a><a href="https://github.com/rafymehrab2000-sketch/savonia-healthband">Read the source</a><a href="https://wokwi.com/projects/482687513921050625">Run the ESP32 simulation</a></div>
       </div>
       <figure>
-        <button class="zoom " type="button" data-cap="Savonia AI HealthBand: the dashboard" aria-label="Enlarge: HealthBand dashboard with an illustrated human figure and a switch for the AI mode"><img src="assets/healthband-2.webp" width="936" height="585" loading="lazy" alt="HealthBand dashboard with an illustrated human figure and a switch for the AI mode"></button>
+        <div class="shots">
+          <button class="zoom a line" type="button" data-cap="HealthBand: the dashboard" aria-label="Enlarge: HealthBand dashboard with heart rate, oxygen and temperature readings"><img src="assets/healthband-dashboard.webp" width="1280" height="820" loading="lazy" alt="HealthBand dashboard with heart rate, oxygen and temperature readings"></button>
+          <button class="zoom c" type="button" data-cap="HealthBand: the simulated ESP32-S3 and the messages it sends" aria-label="Enlarge: Drawing of the ESP32-S3 board and the readings it sends"><img src="assets/healthband-esp32.webp" width="1280" height="820" loading="lazy" alt="Drawing of the ESP32-S3 board and the readings it sends"></button>
+          <button class="zoom b line" type="button" data-cap="HealthBand: the AI Health Doctor" aria-label="Enlarge: AI Health Doctor page with a chat beside the latest readings"><img src="assets/healthband-doctor.webp" width="1280" height="820" loading="lazy" alt="AI Health Doctor page with a chat beside the latest readings"></button>
+        </div>
         <ol class="route">
           <li><b>ESP32-S3</b><span>Simulated sensors</span></li><li><b>MQTT</b><span>Carries the readings</span></li><li><b>Dashboard</b><span>Shows them live</span></li><li><b>Gemini</b><span>Explains them</span></li>
         </ol>
@@ -274,12 +284,16 @@ figure{margin:0}
         <p>Built with Lovable on React, TypeScript, Tailwind CSS and Supabase.</p>
         <div class="links"><a href="https://jatekalenteri.lovable.app/">Open Jätekalenteri</a></div>
       </div>
-      <figure><button class="zoom line" type="button" data-cap="Jätekalenteri: find your collection schedule" aria-label="Enlarge: Jätekalenteri front page in Finnish"><img src="assets/jatekalenteri.webp" width="1200" height="750" loading="lazy" alt="Jätekalenteri front page in Finnish, with a search box for a postal code or municipality"></button></figure>
+      <figure><div class="shots">
+          <button class="zoom a line" type="button" data-cap="Jätekalenteri: the front page in Finnish" aria-label="Enlarge: Jätekalenteri front page in Finnish, with a search box for a postal code or municipality"><img src="assets/jatekalenteri.webp" width="1200" height="750" loading="lazy" alt="Jätekalenteri front page in Finnish, with a search box for a postal code or municipality"></button>
+          <button class="zoom c line" type="button" data-cap="Jätekalenteri: searching for Mikkeli, in English" aria-label="Enlarge: Searching for Mikkeli in English shows the local waste company"><img src="assets/jatekalenteri-search.webp" width="1020" height="605" loading="lazy" alt="Searching for Mikkeli in English shows the local waste company"></button>
+          <button class="zoom b line" type="button" data-cap="Jätekalenteri: the sorting guide" aria-label="Enlarge: Sorting guide showing which bins a pizza box can go in"><img src="assets/jatekalenteri-sorting.webp" width="1020" height="620" loading="lazy" alt="Sorting guide showing which bins a pizza box can go in"></button>
+        </div></figure>
     </article>
 
     <article class="proj" id="motion-detector">
       <div>
-        <h3>Motion detector</h3>
+        <h3>Motion detector circuit</h3>
         <p class="when">Analog electronics course, 2026</p>
         <p>A circuit that lights an LED when something passes in front of it, with no code and no microcontroller.</p>
         <p>A light sensor changes the voltage when it is shaded. An op amp compares that with a level set on the dial, and switches the LED through a transistor. A capacitor and resistor keep it lit for about five seconds.</p>
