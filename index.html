@@ -197,12 +197,13 @@ figure{margin:0}
   <div class="wrap hero">
     <div>
       <h1>Rafy Md Mehrab Hasan</h1>
-      <p class="lede">I build software for circuit boards, servers and phones.</p>
-      <p class="open">IoT engineering student at Savonia University of Applied Sciences, based in Mikkeli, Finland. Available for full-time work.</p>
+      <p class="lede">Software and IoT engineering: reliable backends, connected devices and mobile apps.</p>
+      <p class="open">IoT engineering student at Savonia University of Applied Sciences. Expected graduation December 2027. Open to software, embedded and testing traineeships in Finland.</p>
       <div class="btns">
         <a class="btn solid" href="cv/Rafy_Mehrab_CV_Full_Stack.pdf" download>Download full-stack CV</a>
         <a class="btn" href="cv/Rafy_Mehrab_CV_IoT_Embedded.pdf" download>Download IoT CV</a>
       </div>
+      <div class="links"><a href="#tuokaa-case-study">Tuokaa case study</a><a href="#healthband">IoT demo and tests</a><a href="#freertos">FreeRTOS project</a></div>
     </div>
     <div>
     <div class="pcb" id="pcb" role="group" aria-label="Memory game on an ESP32 board. Watch the lights, then repeat them.">
@@ -232,10 +233,11 @@ figure{margin:0}
     <article class="proj" id="tuokaa-case-study">
       <div>
         <h3>Tuokaa</h3>
-        <p class="when">Founder and full-stack developer, May 2026 to present</p>
+        <p class="when">Founder and full-stack developer, 2026 to present</p>
         <p>A food delivery service for Mikkeli. Customers order, restaurants cook, couriers deliver, and everyone sees the same order change in real time.</p>
-        <p>I build all of it: the apps, the tools behind them and the server they share. The service is in pre-launch testing with eight restaurants.</p>
+        <p>I lead development of the customer, restaurant, courier and admin apps and their shared backend. Tuokaa is a pre-launch product.</p>
         <p>The clients are React, packaged for phones with Capacitor. The server is Node.js and Express on PostgreSQL, with Stripe Connect for payments and Socket.IO for live updates. Playwright and Jest run the automated tests.</p>
+        <p>My engineering focus is payment reliability: repeated requests and webhook events must not duplicate financial actions. I use integration and concurrency tests against PostgreSQL, alongside independent review of critical changes. The commercial implementation stays private.</p>
         <div class="links"><a href="https://tuokaa.fi/">Visit tuokaa.fi</a><a href="https://apps.apple.com/fi/app/tuokaa/id6825210179">Tuokaa on the App Store</a></div>
       </div>
       <figure>
@@ -259,9 +261,9 @@ figure{margin:0}
         <h3>Savonia AI HealthBand</h3>
         <p class="when">Academic IoT prototype, 2026</p>
         <p>A prototype for monitoring a wearable. Simulated ESP32&#8209;S3 sensor data travels to a web dashboard, where an AI Health Doctor page uses Gemini to explain the readings in plain language.</p>
-        <p>I documented the architecture, deployment and tests: 15 unit and security checks and 67 browser checks passed on 15 December 2026.</p>
-        <p>It uses synthetic data and is not a medical device.</p>
-        <div class="links"><a href="https://savonia-healthband.vercel.app/">Open the prototype</a><a href="https://github.com/rafymehrab2000-sketch/savonia-healthband">Read the source</a><a href="https://wokwi.com/projects/482687513921050625">Run the ESP32 simulation</a></div>
+        <p>The repository documents 33 unit and security tests, 67 dashboard browser checks, 26 simulated smartwatch checks, 67 account checks and 12 PostgreSQL row-level-security checks passing across December 15–25, 2026.</p>
+        <p>The demo uses synthetic sensor data. The automated Bluetooth checks use a simulated device; clinical accuracy is not evaluated. This is an educational prototype, not a medical device.</p>
+        <div class="links"><a href="https://savonia-healthband.vercel.app/">Open the prototype</a><a href="https://github.com/rafymehrab2000-sketch/savonia-healthband">Read the source</a><a href="https://wokwi.com/projects/482687513921050625">Run the ESP32 simulation</a><a href="https://github.com/rafymehrab2000-sketch/savonia-healthband/blob/main/docs/TESTING.md">Read test evidence</a></div>
       </div>
       <figure>
         <div class="shots">
@@ -378,7 +380,7 @@ All 4 tasks started
   <div class="wrap">
     <h2>Background</h2>
     <ol class="path">
-      <li><span><time datetime="2026-05">May 2026</time> to now</span><div><strong>Founder and full-stack developer, Tuokaa</strong><p>Mikkeli, Finland</p></div></li>
+      <li><span><time datetime="2026">2026</time> to now</span><div><strong>Founder and full-stack developer, Tuokaa</strong><p>Mikkeli, Finland</p></div></li>
       <li><span><time datetime="2025">2025</time> to <time datetime="2027-12">Dec 2027</time></span><div><strong>B.Eng. in Internet of Things, Savonia University of Applied Sciences</strong><p>Expected graduation December 2027. Taught in English.</p></div></li>
       <li><span><time datetime="2023">2023</time> to <time datetime="2025">2025</time></span><div><strong>South-Eastern Finland University of Applied Sciences (Xamk)</strong><p>Moved to Savonia in 2025.</p></div></li>
       <li><span>Languages</span><div><strong>English, Finnish, Bengali</strong><p>English fluent, Finnish conversational, Bengali native</p></div></li>
@@ -390,7 +392,7 @@ All 4 tasks started
 <section class="end" id="contact">
   <div class="wrap">
     <h2>Hiring a junior developer or trainee?</h2>
-    <p>I am looking for full-time software, testing and IoT roles anywhere in Finland.</p>
+    <p>I am looking for software, testing and IoT trainee or junior roles, with full-time summer 2027 availability and willingness to relocate within Finland.</p>
     <a class="mail" href="mailto:rafymehrab2000@gmail.com">rafymehrab2000@gmail.com</a>
     <div class="btns">
       <a class="btn solid" href="cv/Rafy_Mehrab_CV_Full_Stack.pdf" download>Download full-stack CV</a>
