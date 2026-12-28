@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arduino smoke detector | Rafy Mehrab</title>
+<meta name="description" content="A 16-second hardware demo of an Arduino Mega and an MQ-2 sensor driving a display, LED and buzzer.">
+<link rel="canonical" href="https://md-mehrab-github-io.vercel.app/smoke-detector.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Arduino smoke detector | Rafy Mehrab">
+<meta property="og:description" content="Watch the LCD and LED respond to an MQ-2 sensor in a 16-second hardware demo.">
+<meta property="og:url" content="https://md-mehrab-github-io.vercel.app/smoke-detector.html">
+<meta property="og:image" content="https://md-mehrab-github-io.vercel.app/assets/mq2-cover.jpg">
+<meta property="og:image:alt" content="Arduino board, sensor and a close-up of the display in its alert state">
+<meta property="og:image:width" content="960"><meta property="og:image:height" content="540">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face{font-family:Grotesk;src:url(assets/fonts/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#f4f8f6;color:#102b27;font:400 1.08rem/1.53 Grotesk,system-ui,sans-serif}
+main{width:min(94%,960px);margin:0 auto 60px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c7d7ce;padding:22px 0;gap:12px;flex-wrap:wrap}
+header b{font-size:1.15rem}header span{font-size:.92rem;color:#355852}
+h1{font-size:clamp(2rem,6.6vw,4.1rem);line-height:1.05;letter-spacing:-.05em;margin:clamp(24px,4vw,36px) 0 10px}
+p{margin:0;max-width:65ch}video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071e20;border-radius:14px;box-shadow:0 12px 30px #153d3021}
+figure{margin:24px 0 22px}figcaption{color:#455f58;font-size:.92rem;margin:14px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}
+.grid div{border-top:2px solid #0b5442;padding-top:12px}h2{font-size:1.2rem;margin:0 0 5px}
+.grid p{font-size:1rem}details{margin-top:24px;font-size:1rem}summary{cursor:pointer;font-weight:650}details p{margin-top:8px}a{color:#0b5442}
+@media(max-width:620px){main{width:91%}.grid{grid-template-columns:1fr}header{padding:16px 0;font-size:.9rem;gap:3px 14px}header span{font-size:.8rem}body{font-size:1rem}}
+</style></head>
+<body><main>
+<header><b>Rafy Mehrab</b><span>Embedded systems &nbsp; / &nbsp; Team project &nbsp; / &nbsp; 2025</span></header>
+<h1>Arduino smoke detector</h1>
+<p>Our team connected an MQ-2 sensor to an Arduino Mega. Watch the LCD and the green LED as the reading rises and falls.</p>
+<figure>
+<video width="960" height="540" controls playsinline preload="none" poster="assets/mq2-cover.jpg" aria-label="16-second smoke detector demonstration with open captions">
+<source src="assets/mq2-demo.mp4" type="video/mp4">
+<a href="assets/mq2-demo.mp4">Open the video</a></video>
+<figcaption>16 seconds · Original lab footage with AI narration and captions. The alert is slowed down for visibility.</figcaption>
+</figure>
+<div class="grid">
+<div><h2>01 &nbsp; Read</h2><p>The LCD shows a raw sensor reading alongside “No Smoke”.</p></div>
+<div><h2>02 &nbsp; Alert</h2><p>As the reading jumps, the display switches to “SMOKE DETECTED” and the green LED lights up.</p></div>
+<div><h2>03 &nbsp; Reset</h2><p>As the reading falls, the LED turns off and the display returns to “No Smoke”.</p></div>
+</div>
+<details><summary>Video transcript</summary><p>Watch the blue display on this Arduino prototype. It shows the live reading from an MQ-2 sensor. When the value jumps, the message changes, and the green light flashes. As it falls, the alert clears.</p></details>
+<p style="margin-top:24px;color:#455f58;font-size:.9rem">We also wired a buzzer for an audible alert. We built this as an educational prototype.</p>
+</main></body></html>
