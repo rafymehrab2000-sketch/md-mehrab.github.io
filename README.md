@@ -1,19 +1,19 @@
-# Rafy Mehrab — Software Engineering Portfolio
+# Rafy Mehrab — Software & IoT Engineering
 
-Software developer and IoT engineering student at Savonia University of Applied Sciences. Interested in junior software development, engineering traineeships, software testing and connected systems.
+IoT engineering student at Savonia University of Applied Sciences, expected graduation December 2027. Interested in backend, full-stack, embedded systems and software testing trainee roles.
 
-**[Open the live portfolio](https://md-mehrab-github-io.vercel.app/)**
+**[Live portfolio](https://md-mehrab-github-io.vercel.app/)**
 
-## Selected work
+## Selected projects
 
-| Project | Focus | Evidence |
+| Project | Engineering focus | Evidence |
 | --- | --- | --- |
-| Tuokaa | Independent full-stack and mobile development; commerce workflow integration, real-time features and testing | [Public engineering overview](https://md-mehrab-github-io.vercel.app/#tuokaa-case-study) |
-| Savonia AI HealthBand | ESP32 simulation, MQTT, web dashboard and Gemini integration | [Public source and documentation](https://github.com/rafymehrab2000-sketch/savonia-healthband) |
-| ESP32 FreeRTOS memory game | Embedded C++, tasks, queues, mutexes and timing | [Public academic project](https://github.com/rafymehrab2000-sketch/RTOS-Course-2026/tree/main/Project) |
-| Browser programming | Web fundamentals and coursework | [Public repository](https://github.com/rafymehrab2000-sketch/browser-programming) |
+| Tuokaa | Pre-launch four-app delivery platform; Node.js, PostgreSQL, Stripe Connect, real-time updates; payment reliability and testing | [Public case study](https://md-mehrab-github-io.vercel.app/#tuokaa-case-study) · [Product site](https://tuokaa.fi/) |
+| Savonia AI HealthBand | ESP32 simulation, MQTT, web dashboard, Gemini proxy, Bluetooth parsing and database access controls | [Demo](https://savonia-healthband.vercel.app/) · [Source](https://github.com/rafymehrab2000-sketch/savonia-healthband) · [Test evidence](https://github.com/rafymehrab2000-sketch/savonia-healthband/blob/main/docs/TESTING.md) |
+| ESP32 FreeRTOS memory game | Embedded C++, four tasks, two queues, two mutexes and timed gameplay | [Code and design notes](https://github.com/rafymehrab2000-sketch/RTOS-Course-2026) · [Browser demonstration](https://md-mehrab-github-io.vercel.app/#freertos) |
+| Analog electronics | Sensor and comparator circuit, timing and physical breadboard coursework | [Portfolio case study](https://md-mehrab-github-io.vercel.app/#motion-detector) |
 
-HealthBand is an educational prototype using synthetic data, not a medical device. Its repository documents 15 unit/security and 67 browser checks passing on 15 December 2026.
+HealthBand is an educational prototype, not a medical device. Its saved December 2026 test evidence reports 33 unit/security tests, 67 dashboard browser checks, 26 simulated smartwatch checks, 67 account checks and 12 PostgreSQL database security checks passing. Automated tests use simulated devices and mocked external services; see the linked testing document for scope.
 
 ## Technologies
 
